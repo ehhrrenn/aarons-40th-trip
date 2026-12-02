@@ -36,4 +36,4 @@ The web config isn't a secret; it's meant to sit in public pages. The rules are 
 
 Expedia week totals with taxes for Aug 7 to 14, 2027, checked Dec 2, 2026. Flights aren't included. Prices change; check the listing before booking.
 
-Resort photos are each resort's main photo on Tripadvisor, linked to its Tripadvisor page. Divi Village uses a listing photo saved in `img/`. Houses use a Wikimedia Commons beach photo linked to its file page for credit and license. If a photo can't load, the card shows a drawn beach instead.
+Resort photos are each resort's main photo on Tripadvisor, linked to its Tripadvisor page. Divi Village uses a listing photo saved in `img/`. Houses with an Expedia listing show that listing's main photo. The four Costa Rica villas without a listing use a Wikimedia Commons beach photo linked to its file page for credit and license. If a photo can't load, the card shows a drawn beach instead.
