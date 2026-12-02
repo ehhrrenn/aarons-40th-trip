@@ -20,6 +20,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Figtree,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
 a{color:inherit}
+[hidden]{display:none!important}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{position:relative;overflow:hidden;color:#12302a;padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px));padding-bottom:clamp(110px,12vw,170px)}
@@ -44,18 +45,24 @@ a{color:inherit}
 .board-i{display:block;height:100%;min-width:44px;border:2px solid #12302a;border-radius:6px 999px 999px 6px;position:relative;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
 .board-i::after{content:"";position:absolute;left:8px;right:16px;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.75);border-radius:2px}
 .empty{color:#3f5f57;font-size:15px;margin:0 0 10px}
-.party{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--jungle);color:#fff6e6;padding-block:10px;border-block:3px solid #12302a}
+.party{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--jungle);color:#fff6e6;padding-block:8px 10px;border-block:3px solid #12302a}
+.bar-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.mini{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:0;color:#fff6e6;text-shadow:2px 2px 0 #12302a;margin:0;white-space:nowrap}
+.mini span{color:var(--mango);font-size:.72em;margin-left:.35em}
+.views{display:flex;gap:6px}
+.view{font:800 15px Figtree,sans-serif;border:2px solid #12302a;background:#fff6e6;color:#12302a;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.view[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:2px 2px 0 #12302a}
+.view:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+.view b{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 6px;border-radius:999px;background:#12302a;color:#fff6e6;font-size:13px;text-align:center}
+.bar-ctl{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.bar-ctl .sep{width:2px;align-self:stretch;background:rgba(255,246,230,.35);border-radius:2px}
+@media(max-width:700px){.bar-top{flex-wrap:nowrap;gap:8px}.mini{font-size:18px}.views{gap:4px}.view{font-size:13px;padding:4px 10px;min-height:36px}.view b{font-size:12px;margin-left:2px}.bar-ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}.bar-ctl::-webkit-scrollbar{display:none}.bar-ctl>*{flex:none}.mini span{display:none}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
-.party .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
-.ctl select,.ctl input{font:700 16px Figtree,sans-serif;color:#12302a;background:#fff6e6;border:2px solid #12302a;border-radius:999px;padding:6px 12px}
+.ctl select,.ctl input{font:700 16px Figtree,sans-serif;max-width:14em;color:#12302a;background:#fff6e6;border:2px solid #12302a;border-radius:999px;padding:6px 12px}
 .ctl input{width:8em}
 main.band{padding-top:clamp(28px,4vw,48px)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.tab{font:800 15px Figtree,sans-serif;border:2px solid var(--edge);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-.tab:hover{background:var(--soft)}
-.tab[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--edge);box-shadow:3px 3px 0 var(--edge)}
 .dests{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin:22px 0 34px}
 .dest{position:relative;background:var(--card);border:2px solid var(--edge);border-radius:8px 22px 22px 8px;padding:14px 16px 14px 24px;font-size:15px}
 .dest::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);border-radius:6px 0 0 6px}
@@ -91,7 +98,7 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 .vote:hover{background:#ff2a70}
 .vote b{background:#fff;color:#12302a;border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
 .vote:active{transform:translate(3px,3px);box-shadow:none}
-.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
+.btn:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
 .cm{border-top:2px dashed var(--edge);padding-top:12px;font-size:14px}
 .cm ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;max-height:280px;overflow:auto}
 .cm li{background:var(--soft);border-radius:16px 16px 16px 4px;padding:8px 12px;overflow-wrap:anywhere}
@@ -100,9 +107,11 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 form{display:grid;gap:8px}
 form input,form textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;width:100%}
 form textarea{min-height:72px;resize:vertical}
-.general{max-width:780px;margin-top:48px;background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--mango);padding:18px 20px}
+.general{max-width:820px;margin:0 auto;background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--mango);padding:18px 20px}
 .general h2{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:0;font-size:30px;margin-bottom:8px;color:var(--pink)}
 .general .cm{border-top:0;padding-top:0}
+.general .cm ol{max-height:none}
+.general .lead{margin:0 0 14px;color:var(--mut);font-size:15px}
 .foot{position:relative;background:var(--jungle);color:#e4f3ea;font-size:15px;margin-top:40px;padding-top:56px}
 .foot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:28px;background:radial-gradient(circle at 50% 0,var(--bg) 18px,transparent 19px) 0 0/40px 28px repeat-x}
 .foot p{max-width:70em}
@@ -147,24 +156,39 @@ form textarea{min-height:72px;resize:vertical}
 
 <div class="party band">
   <div class="wrap">
-    <span class="lbl">Your crew</span>
-    <label class="ctl" for="ad">Adults
-      <select id="ad"><option>1</option><option selected>2</option></select></label>
-    <label class="ctl" for="kids">Kids' ages
-      <input id="kids" inputmode="numeric" placeholder="e.g. 4, 9"></label>
-    <label class="ctl" for="grp">Adults splitting a house
-      <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
+    <div class="bar-top">
+      <p class="mini">Aaron's 40th<span>pick our beach</span></p>
+      <div class="views" role="group" aria-label="Page">
+        <button class="view" data-view="options" aria-pressed="true">Beach options</button>
+        <button class="view" data-view="talk" aria-pressed="false">Beach talk <b id="talkn">0</b></button>
+      </div>
+    </div>
+    <div class="bar-ctl" id="barctl">
+      <span class="lbl">Your crew</span>
+      <label class="ctl" for="ad">Adults
+        <select id="ad"><option>1</option><option selected>2</option></select></label>
+      <label class="ctl" for="kids">Kids' ages
+        <input id="kids" inputmode="numeric" placeholder="e.g. 4, 9"></label>
+      <label class="ctl" for="grp">Sharing a house
+        <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
+      <span class="sep" aria-hidden="true"></span>
+      <label class="ctl" for="ftype">Show
+        <select id="ftype"><option value="all">Everything</option><option value="resort">All-inclusive resorts</option><option value="house">Whole-group houses</option></select></label>
+      <label class="ctl" for="fplace">Place
+        <select id="fplace"></select></label>
+    </div>
   </div>
 </div>
 
 <main class="band">
   <div class="wrap">
-    <div class="tabs" role="group" aria-label="Type" id="types"></div>
-    <div class="tabs" role="group" aria-label="Destination" id="places"></div>
-    <div class="dests" id="dests"></div>
-    <div class="grid" id="cards"></div>
-    <section class="general">
+    <div id="v-options">
+      <div class="dests" id="dests"></div>
+      <div class="grid" id="cards"></div>
+    </div>
+    <section class="general" id="v-talk" hidden>
       <h2>Beach talk</h2>
+      <p class="lead">The group chat for the whole trip: dates, flights, who's in, and which beach should win. Comments about one place go on its postcard.</p>
       <div class="cm" id="cm-general"></div>
     </section>
   </div>
@@ -243,7 +267,7 @@ const link = o=>o.hid?`https://www.expedia.com/.h${o.hid}.Hotel-Information?chki
 const ls = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 let votes = {}, comments = [], api = null;
-const state = {type:"all",dest:"all",open:new Set()};
+const state = {type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
 
 /* store: demo (this browser only) or Firebase */
 const demo = {
@@ -318,9 +342,13 @@ function render(){
   const max=ranked[0]?.v||1;
   $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${esc(x.o.name)}</b><span>${x.v} vote${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
     :`<p class="empty">No boards on the rack yet. Tap Vote on any postcard below; you can vote as many times as you like.</p>`;
-  const tb=[["all","Everything"],["resort","All-inclusive resorts"],["house","Whole-group houses"]];
-  $("#types").innerHTML=tb.map(([k,l])=>`<button class="tab" data-type="${k}" aria-pressed="${state.type==k}">${l}</button>`).join("");
-  $("#places").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="tab" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
+  const fp=$("#fplace");if(!fp.options.length)fp.innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");
+  fp.value=state.dest;$("#ftype").value=state.type;
+  const talk=state.view=="talk";
+  $("#v-options").hidden=talk;$("#v-talk").hidden=!talk;
+  $("#barctl").hidden=talk;
+  document.querySelectorAll(".view").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view==state.view));
+  $("#talkn").textContent=comments.filter(c=>c.optionId=="general").length;
   $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul>${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
   const list=O.filter(o=>(state.type=="all"||o.type==state.type)&&(state.dest=="all"||o.dest==state.dest));
   const keep=document.activeElement?.closest?.("form")?.dataset.id;
@@ -332,8 +360,7 @@ function render(){
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.type){state.type=t.dataset.type;render()}
-  else if(t.dataset.dest){state.dest=t.dataset.dest;render()}
+  if(t.dataset.view){setView(t.dataset.view)}
   else if(t.dataset.vote){(api||demo).vote(t.dataset.vote)}
   else if(t.dataset.cm){const id=t.dataset.cm;state.open.has(id)?state.open.delete(id):state.open.add(id);render()}
 });
@@ -341,6 +368,19 @@ document.addEventListener("submit",e=>{
   e.preventDefault();const f=e.target, name=f.n.value.trim().slice(0,40), text=f.t.value.trim().slice(0,1000);
   if(!name||!text)return;ls.set("t40n",name);(api||demo).comment(f.dataset.id,name,text);f.t.value="";
 });
+function setView(v){
+  if(state.view==v)return;state.view=v;
+  history.replaceState(null,"",v=="talk"?"#talk":location.pathname+location.search);
+  render();toMain(false);
+}
+function toMain(always){
+  const m=document.querySelector("main"),bar=document.querySelector(".party");
+  if(always||m.getBoundingClientRect().top<bar.offsetHeight)scrollTo({top:m.offsetTop-bar.offsetHeight,behavior:"auto"});
+}
+if(state.view=="talk")setTimeout(()=>toMain(true),400);
+addEventListener("hashchange",()=>{const v=location.hash=="#talk"?"talk":"options";if(v!=state.view){state.view=v;render()}});
+$("#ftype").addEventListener("change",e=>{state.type=e.target.value;render()});
+$("#fplace").addEventListener("change",e=>{state.dest=e.target.value;render()});
 ["#ad","#kids","#grp"].forEach(s=>$(s).addEventListener("input",()=>{ls.set("t40p",{a:$("#ad").value,k:$("#kids").value,g:$("#grp").value});render()}));
 const saved=ls.get("t40p",null);if(saved){$("#ad").value=saved.a;$("#kids").value=saved.k;$("#grp").value=saved.g}
 
