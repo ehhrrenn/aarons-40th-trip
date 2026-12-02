@@ -73,10 +73,12 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .ctl input{width:8em}
 main.band{padding-top:clamp(28px,4vw,48px)}
 .dests{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin:22px 0 34px}
-.dest{position:relative;background:var(--card);border:2px solid var(--edge);border-radius:8px 22px 22px 8px;padding:14px 16px 14px 24px;font-size:15px}
-.dest::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);border-radius:6px 0 0 6px}
-.dest h3{font-size:19px;margin-bottom:4px;color:var(--c)}
-.dest ul{margin:6px 0 0;padding-left:18px}
+.dests{gap:26px}
+.dest{position:relative;background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--c);padding:16px 18px 18px;font-size:15px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dest h3{font-size:22px;color:var(--c)}
+.dest .facts{margin:0;padding-left:18px}
+.dest .facts li{margin-bottom:4px}
+.dest .pc{grid-template-columns:minmax(0,1fr);gap:8px;border-top:2px dashed var(--edge);padding-top:12px}
 .grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .card{position:relative;background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--c);display:flex;flex-direction:column}
 .ph{position:relative;height:190px;margin:10px 10px 0;border-radius:12px;overflow:hidden;background:var(--c);border:2px solid var(--edge)}
@@ -86,6 +88,11 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 .credit{position:absolute;right:8px;bottom:6px;font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:1px 7px;border-radius:999px;text-decoration:none}
 .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .body h3{font-size:22px}
+.body h3 a{color:inherit;text-decoration:none}
+.body h3 a:hover{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+.phl{position:absolute;inset:0;z-index:1}
+.ph img{transition:transform .3s ease}.phl:hover~img,.ph:hover img{transform:scale(1.04)}
+.credit{z-index:2}
 .meta{font-size:14px;color:var(--mut);font-weight:600}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .prices div{font-size:13px;color:var(--mut);line-height:1.3;background:var(--soft);border-radius:12px;padding:8px 10px}
@@ -228,13 +235,21 @@ const FIREBASE_CONFIG = {
 
 const D = {
   cr:{name:"Guanacaste, Costa Rica",short:"Costa Rica",c:"var(--cr)",photo:"Brasilito_Bay_in_Guanacaste_(cropped).jpg",
-    info:["Fly into Liberia (LIR). Nonstops from LAX year-round, SFO seasonal, plus DFW, IAH, Houston Hobby, JFK, ATL, CLT, MIA and FLL.","August is the driest part of the country: sunny mornings, short afternoon showers, 80 to 90°F.","Open Pacific beaches can have rip currents, so calm bays are best for kids."]},
+    info:["Fly into Liberia (LIR). Nonstops from LAX year-round, SFO seasonal, plus DFW, IAH, Houston Hobby, JFK, ATL, CLT, MIA and FLL.","August is the driest part of the country: sunny mornings, short afternoon showers, 80 to 90°F.","Open Pacific beaches can have rip currents, so calm bays are best for kids."],
+    pros:["Nonstop from LAX all year","The most options here, resorts and houses","Wildlife, zip lines, volcanoes and hot springs nearby"],
+    cons:["August is green season, so expect afternoon showers","Rip currents on open Pacific beaches","Slow roads, so some places are a long drive from the airport"]},
   ar:{name:"Aruba",short:"Aruba",c:"var(--ar)",photo:"Eagle_Beach_Aruba.jpg",
-    info:["Fly into AUA. No West Coast nonstops (SFO about $627 round trip via Miami, about 12h45). Nonstops from IAH, DFW (seasonal) and many East Coast airports.","About 88°F and dry in August, and outside the hurricane belt."]},
+    info:["Fly into AUA. No West Coast nonstops (SFO about $627 round trip via Miami, about 12h45). Nonstops from IAH, DFW (seasonal) and many East Coast airports.","About 88°F and dry in August, and outside the hurricane belt."],
+    pros:["Outside the hurricane belt, so August is a safe bet","Calm, shallow water on Palm and Eagle Beach","Uses US dollars alongside florins, and English is widely spoken"],
+    cons:["No West Coast nonstops","Flat, dry island with less nature than Costa Rica","Hot, about 88°F"]},
   pm:{name:"Punta Mita, Mexico",short:"Punta Mita",c:"var(--pm)",photo:"La_Caleta_in_Punta_Mita.jpg",
-    info:["Fly into Puerto Vallarta (PVR). Nonstops from LAX, SFO, SEA, SAN, DFW, IAH and Houston Hobby; Atlanta is the only East Coast nonstop.","The airport is in Jalisco, which the US State Department rates Level 3 (reported Nov 4, 2026). Check the current advisory before booking."]},
+    info:["Fly into Puerto Vallarta (PVR). Nonstops from LAX, SFO, SEA, SAN, DFW, IAH and Houston Hobby; Atlanta is the only East Coast nonstop.","The airport is in Jalisco, which the US State Department rates Level 3 (reported Nov 4, 2026). Check the current advisory before booking."],
+    pros:["Nonstops to Puerto Vallarta from most West Coast airports","Calm bay beaches plus surf breaks","Sayulita and Puerto Vallarta close by for day trips"],
+    cons:["The airport is in a Level 3 advisory state","Hot, humid and rainy in August, during Pacific hurricane season"]},
   tc:{name:"Turks & Caicos",short:"Turks & Caicos",c:"var(--tc)",photo:"Sunset_in_Grace_Bay,_Turks_and_Caicos_Islands.jpg",
-    info:["Fly into Providenciales (PLS). No West Coast nonstops; seasonal from DFW and IAH, and many from the East Coast.","In the hurricane belt, and August is hurricane season."]}
+    info:["Fly into Providenciales (PLS). No West Coast nonstops; seasonal from DFW and IAH, and many from the East Coast.","In the hurricane belt, and August is hurricane season."],
+    pros:["Grace Bay's calm, clear turquoise water","Snorkeling on reefs close to shore","Uses US dollars, and English is spoken"],
+    cons:["August is peak hurricane season","No West Coast nonstops","Generally the priciest place here for food and activities"]}
 };
 
 const R = (id,dest,name,hid,solo,dbl,k4,k9,rate,pros,cons)=>({id,type:"resort",dest,name,hid,solo,dbl,k4,k9,rate,pros,cons});
@@ -242,7 +257,7 @@ const H = (id,dest,name,hid,total,rate,pros,cons)=>({id,type:"house",dest,name,h
 const O = [
   R("westin","cr","Westin Reserva Conchal All-Inclusive",4151182,3199,3815,0,553,"",["A 4-year-old stayed free in this search","On Playa Conchal"],["A 9-year-old adds $553","Pricier than the two Riu resorts"]),
   R("riu-palace-cr","cr","Riu Palace Costa Rica",5431338,2417,3334,834,834,"",["Mid-price full all-inclusive","Next door to Riu Guanacaste"],["Each kid adds $834"]),
-  R("riu-guanacaste","cr","Riu Guanacaste",2818771,1677,2313,578,578,"",["Cheapest resort in Costa Rica","Solo rate is low too"],["Riu's simpler tier, a step below the Palace next door"]),
+  R("riu-guanacaste","cr","Riu Guanacaste",2818771,1677,2313,578,578,"",["Cheapest resort on the whole list","Cheapest solo rate too"],["Riu's simpler tier, a step below the Palace next door"]),
   R("planet-hollywood","cr","Planet Hollywood Costa Rica",21882911,2347,3129,782,782,"",["On the Papagayo peninsula, near the airport","Lively, themed resort"],["Each kid adds $782"]),
   R("margaritaville","cr","Margaritaville Beach Resort Playa Flamingo",189539,2919,3038,0,0,"",["Kids added nothing in this search","Low price for a couple"],["This rate may not include the all-inclusive plan; an earlier quote with it was $4,864 for 2 adults and a 6-year-old"]),
   R("jw-costa-elena","cr","JW Marriott Costa Elena All-Inclusive",8712977,4459,5244,1313,1313,"6 reviews",["Newest and most upscale in Costa Rica"],["Only 6 reviews so far","Most expensive here and farthest from the airport"]),
@@ -251,9 +266,9 @@ const O = [
   R("riu-palace-aruba","ar","Riu Palace Aruba",454078,4223,5821,1450,1450,"8.4 (2,005 reviews)",["RIU Land kids' club for ages 4 to 12","Two-bedroom family suites","On Palm Beach"],["Biggest kid add-on on the list ($1,450)"]),
   R("divi-aruba","ar","Divi Aruba All Inclusive",454052,3407,4862,875,875,"9.0 (2,920 reviews)",["Highly rated by lots of guests"],["Each kid adds $875"]),
   R("barcelo-aruba","ar","Barceló Aruba",424923,4473,4473,1113,1113,"8.0 (1,529 reviews)",["On Palm Beach","Kids' club"],["Solo travelers pay the full double rate","Reviews mention upkeep and cleanliness problems"]),
-  R("iberostar-mita","pm","Iberostar Selection Playa Mita",6735547,2521,2881,720,720,"8.6 (1,064 reviews)",["Cheapest couple's rate in Punta Mita","Good solo rate"],["Each kid adds $720"]),
+  R("iberostar-mita","pm","Iberostar Selection Playa Mita",6735547,2521,2881,720,720,"8.6 (1,064 reviews)",["Second-cheapest resort in Punta Mita","Lower solo rate than Dreams or Armony"],["Each kid adds $720"]),
   R("dreams-mita","pm","Dreams Bahia Mita Surf & Spa",63854352,3263,4076,735,735,"8.8 (1,015 reviews)",["Family-focused brand","Surf and spa on site"],["Each kid adds $735"]),
-  R("palladium","pm","Grand Palladium Vallarta",569235,1936,2581,645,645,"8.4 (1,015 reviews)",["Cheapest per adult on the whole list","Cheapest solo rate too"],["Lowest rating of the Mexico resorts"]),
+  R("palladium","pm","Grand Palladium Vallarta",569235,1936,2581,645,645,"8.4 (1,015 reviews)",["Cheapest resort in Punta Mita","Cheapest solo rate in Mexico"],["Lowest rating of the Mexico resorts"]),
   R("armony","pm","Armony Resort All-Inclusive (MGallery)",35660692,3441,3441,672,672,"8.6 (1,014 reviews)",["Same price for a couple as for one person, so good for pairs"],["Solo travelers pay the full double rate"]),
   R("alexandra","tc","Alexandra Resort All-Inclusive",981089,5509,5509,509,509,"8.6 (1,009 reviews)",["On Grace Bay","Small kid add-on ($509)"],["Most expensive resort per adult","Solo travelers pay the full double rate","Hurricane season"]),
   H("aruba-7br","ar","Private 7-bedroom villa with pool, walk to Palm Beach",18763898,6912,"9.6 (11 reviews)",["7 bedrooms and a private pool","Walk to Palm Beach"],["Not on the beach","Meals not included"]),
@@ -316,9 +331,11 @@ function photo(o){
   const d=D[o.dest], f=d.photo, own=TA[o.id], mine=MINE[o.id];
   const src=mine?mine:own?`https://dynamic-media-cdn.tripadvisor.com/media/photo-o/${own[0]}?w=900&h=600&s=1`:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=900";
   const page=mine?link(o):own?"https://www.tripadvisor.com/"+own[1]:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f);
+  const url=link(o);
   return `<div class="ph">
     <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="190" fill="${d.c}"/><circle cx="300" cy="96" r="44" fill="#fff1a8"/><rect x="250" y="96" width="100" height="6" fill="${d.c}"/><rect x="250" y="110" width="100" height="8" fill="${d.c}"/><path d="M0 118 H400 V190 H0Z" fill="#18c7d3"/><path d="M0 160 C120 146 260 172 400 154 V190 H0Z" fill="#ffe4a8"/><path d="M60 170 C56 130 62 100 76 70 L82 72 C70 100 66 130 68 170Z" fill="#12302a"/><g fill="#12302a" transform="translate(79 71)"><path d="M0 0 C24 -4 48 4 66 20 C46 12 22 10 0 0Z"/><path d="M0 0 C-24 -4 -48 4 -66 20 C-46 12 -22 10 0 0Z"/><path d="M0 0 C18 -18 40 -24 58 -20 C38 -14 18 -8 0 0Z"/><path d="M0 0 C-18 -18 -40 -24 -58 -20 C-38 -14 -18 -8 0 0Z"/></g></svg>
     <img src="${src}" alt="${own||mine?esc(o.name):"Beach in "+esc(d.short)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">
+ ${url?`<a class="phl" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>`:""}
     <a class="credit" href="${page}" target="_blank" rel="noopener">Photo: ${mine?"listing":own?"Tripadvisor":"Wikimedia Commons"}</a></div>`;
 }
 
@@ -335,7 +352,7 @@ function card(o,p){
     : `<div><strong>${usd(o.dbl/2)}</strong>per adult, sharing</div><div><strong>${usd(o.solo)}</strong>solo</div><div><strong>${o.k4==o.k9?usd(o.k4):usd(o.k4)+" / "+usd(o.k9)}</strong>per kid${o.k4==o.k9?"":" (age 4 / 9)"}</div>`;
   const who=`${p.a} adult${p.a>1?"s":""}${p.kids.length?` + ${p.kids.length} kid${p.kids.length>1?"s":""}`:""}`;
   return `<article class="card" style="--c:${d.c}"><span class="stamp">${o.type=="house"?"House":"Resort"}<i>${esc(d.short)}</i></span>${photo(o)}<div class="body">
-    <h3>${esc(o.name)}</h3>
+    <h3>${url?`<a href="${url}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</h3>
     <div class="meta">${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
     <div class="prices">${prices}</div>
     <div class="you"><span>Your crew (${who})</span><strong>${usd(you)}</strong></div>
@@ -362,7 +379,7 @@ function render(){
   $("#barctl").hidden=talk;
   document.querySelectorAll(".view").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view==state.view));
   $("#talkn").textContent=comments.filter(c=>c.optionId=="general").length;
-  $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul>${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+  $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul class="facts">${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="pc"><div class="pro"><h4>Pros</h4><ul>${d.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${d.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`).join("");
   const list=O.filter(o=>(state.type=="all"||o.type==state.type)&&(state.dest=="all"||o.dest==state.dest));
   const keep=document.activeElement?.closest?.("form")?.dataset.id;
   $("#cards").innerHTML=list.map(o=>card(o,p)).join("");
