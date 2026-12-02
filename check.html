@@ -63,10 +63,6 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .ctl select,.ctl input{font:700 16px Figtree,sans-serif;max-width:14em;color:#12302a;background:#fff6e6;border:2px solid #12302a;border-radius:999px;padding:6px 12px}
 .ctl input{width:8em}
 main.band{padding-top:clamp(28px,4vw,48px)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.tab{font:800 15px Figtree,sans-serif;border:2px solid var(--edge);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-.tab:hover{background:var(--soft)}
-.tab[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--edge);box-shadow:3px 3px 0 var(--edge)}
 .dests{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin:22px 0 34px}
 .dest{position:relative;background:var(--card);border:2px solid var(--edge);border-radius:8px 22px 22px 8px;padding:14px 16px 14px 24px;font-size:15px}
 .dest::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);border-radius:6px 0 0 6px}
@@ -102,7 +98,7 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 .vote:hover{background:#ff2a70}
 .vote b{background:#fff;color:#12302a;border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
 .vote:active{transform:translate(3px,3px);box-shadow:none}
-.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
+.btn:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
 .cm{border-top:2px dashed var(--edge);padding-top:12px;font-size:14px}
 .cm ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;max-height:280px;overflow:auto}
 .cm li{background:var(--soft);border-radius:16px 16px 16px 4px;padding:8px 12px;overflow-wrap:anywhere}
@@ -343,7 +339,7 @@ function render(){
   fp.value=state.dest;$("#ftype").value=state.type;
   const talk=state.view=="talk";
   $("#v-options").hidden=talk;$("#v-talk").hidden=!talk;
-  $("#ftype").closest("label").hidden=talk;fp.closest("label").hidden=talk;$(".bar-ctl .sep").hidden=talk;
+  $("#barctl").hidden=talk;
   document.querySelectorAll(".view").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view==state.view));
   $("#talkn").textContent=comments.filter(c=>c.optionId=="general").length;
   $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul>${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
@@ -368,10 +364,13 @@ document.addEventListener("submit",e=>{
 function setView(v){
   if(state.view==v)return;state.view=v;
   history.replaceState(null,"",v=="talk"?"#talk":location.pathname+location.search);
-  render();
-  const m=document.querySelector("main"),bar=document.querySelector(".party");
-  if(m.getBoundingClientRect().top<bar.offsetHeight)scrollTo({top:m.offsetTop-bar.offsetHeight,behavior:"auto"});
+  render();toMain(false);
 }
+function toMain(always){
+  const m=document.querySelector("main"),bar=document.querySelector(".party");
+  if(always||m.getBoundingClientRect().top<bar.offsetHeight)scrollTo({top:m.offsetTop-bar.offsetHeight,behavior:"auto"});
+}
+if(state.view=="talk")setTimeout(()=>toMain(true),400);
 addEventListener("hashchange",()=>{const v=location.hash=="#talk"?"talk":"options";if(v!=state.view){state.view=v;render()}});
 $("#ftype").addEventListener("change",e=>{state.type=e.target.value;render()});
 $("#fplace").addEventListener("change",e=>{state.dest=e.target.value;render()});
