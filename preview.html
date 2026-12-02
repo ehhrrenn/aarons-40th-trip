@@ -31,7 +31,8 @@ a{color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{background:#12302a;color:#fff6e6;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
 .chip.alt{background:#fff6e6;color:#12302a;border:2px solid #12302a}
-.hero p{margin:16px 0 0;max-width:30em;font-size:17px;font-weight:600;background:rgba(255,246,230,.9);border:2px solid #12302a;border-radius:14px;padding:10px 14px}
+.hero .sub{background:none;border:0;padding:0;margin:2px 0 14px;font-size:15px;font-weight:600;color:#3f5f57}
+.hero .wrap>div>p{margin:16px 0 0;max-width:30em;font-size:17px;font-weight:600;background:rgba(255,246,230,.9);border:2px solid #12302a;border-radius:14px;padding:10px 14px}
 .demo{margin-top:12px;background:#12302a;color:#ffe08a;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
 .board{background:#fff6e6;border:3px solid #12302a;border-radius:22px;box-shadow:6px 6px 0 #12302a;padding:18px 18px 10px}
 .board h2{font-size:24px;margin-bottom:4px;color:#12302a}
@@ -117,12 +118,12 @@ form textarea{min-height:72px;resize:vertical}
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c93"/><stop offset=".55" stop-color="#ff9a52"/><stop offset="1" stop-color="#ffd36b"/></linearGradient>
       <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18c7d3"/><stop offset="1" stop-color="#05808f"/></linearGradient>
-      <clipPath id="sunclip"><circle cx="1040" cy="430" r="190"/></clipPath>
+      <clipPath id="sunclip"><circle cx="640" cy="430" r="160"/></clipPath>
       <g id="frond"><path d="M0 0 C60 -10 120 10 170 50 C120 30 60 24 0 0Z"/></g>
       <g id="palm"><path d="M0 0 C-8 -120 4 -230 30 -330 L44 -326 C22 -230 14 -120 22 0Z" fill="#12302a"/><g transform="translate(36 -330)" fill="#12302a"><use href="#frond" transform="rotate(-20)"/><use href="#frond" transform="rotate(20)"/><use href="#frond" transform="scale(-1 1) rotate(-15)"/><use href="#frond" transform="scale(-1 1) rotate(25)"/><use href="#frond" transform="rotate(-60) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-60) scale(.8)"/></g></g>
     </defs>
     <rect width="1440" height="620" fill="url(#sky)"/>
-    <g clip-path="url(#sunclip)"><rect x="840" y="230" width="400" height="200" fill="#fff1a8"/><g fill="#ff9a52"><rect x="840" y="352" width="400" height="10"/><rect x="840" y="378" width="400" height="14"/><rect x="840" y="404" width="400" height="18"/></g></g>
+    <g clip-path="url(#sunclip)"><rect x="470" y="260" width="340" height="170" fill="#fff1a8"/><g fill="#ff9a52"><rect x="470" y="356" width="340" height="9"/><rect x="470" y="380" width="340" height="13"/><rect x="470" y="405" width="340" height="17"/></g></g>
     <path d="M0 430 H1440 V620 H0Z" fill="url(#sea)"/>
     <g fill="none" stroke="#bff6f3" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M120 470 q30 -14 60 0 t60 0"/><path d="M560 500 q30 -14 60 0 t60 0"/><path d="M980 470 q30 -14 60 0 t60 0"/><path d="M1240 520 q30 -14 60 0 t60 0"/><path d="M330 540 q30 -14 60 0 t60 0"/></g>
     <path d="M0 560 C260 530 520 580 760 556 C1000 532 1220 566 1440 548 V620 H0Z" fill="#ffe4a8"/>
@@ -292,7 +293,7 @@ function card(o,p){
   const who=`${p.a} adult${p.a>1?"s":""}${p.kids.length?` + ${p.kids.length} kid${p.kids.length>1?"s":""}`:""}`;
   return `<article class="card" style="--c:${d.c}"><span class="stamp">${o.type=="house"?"House":"Resort"}<i>${esc(d.short)}</i></span>${photo(o)}<div class="body">
     <h3>${esc(o.name)}</h3>
-    <div class="meta">${esc(d.name)}${o.rate?` · Rated ${esc(o.rate)}`:""}</div>
+    <div class="meta">${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
     <div class="prices">${prices}</div>
     <div class="you"><span>Your crew (${who})</span><strong>${usd(you)}</strong></div>
     <div class="pc"><div class="pro"><h4>Pros</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
