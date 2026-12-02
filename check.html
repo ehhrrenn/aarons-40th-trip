@@ -56,7 +56,7 @@ a{color:inherit}
 .view b{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 6px;border-radius:999px;background:#12302a;color:#fff6e6;font-size:13px;text-align:center}
 .bar-ctl{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
 .bar-ctl .sep{width:2px;align-self:stretch;background:rgba(255,246,230,.35);border-radius:2px}
-@media(max-width:700px){.bar-ctl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.bar-ctl>*{flex:none}.mini span{display:none}}
+@media(max-width:700px){.bar-top{flex-wrap:nowrap;gap:8px}.mini{font-size:18px}.views{gap:4px}.view{font-size:13px;padding:4px 10px;min-height:36px}.view b{font-size:12px;margin-left:2px}.bar-ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}.bar-ctl::-webkit-scrollbar{display:none}.bar-ctl>*{flex:none}.mini span{display:none}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -111,7 +111,7 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 form{display:grid;gap:8px}
 form input,form textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;width:100%}
 form textarea{min-height:72px;resize:vertical}
-.general{max-width:820px;margin-top:0;background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--mango);padding:18px 20px}
+.general{max-width:820px;margin:0 auto;background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--mango);padding:18px 20px}
 .general h2{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:0;font-size:30px;margin-bottom:8px;color:var(--pink)}
 .general .cm{border-top:0;padding-top:0}
 .general .cm ol{max-height:none}
@@ -209,6 +209,13 @@ form textarea{min-height:72px;resize:vertical}
 {
 /* Paste the Firebase web config here to turn on shared voting, e.g. {apiKey:"...",authDomain:"...",projectId:"..."} */
 const FIREBASE_CONFIG = null; /* layout test copy */
+  apiKey: "AIzaSyAFOofsnzZvzMW2jLPW0C-qCmsr2-yzEfE",
+  authDomain: "aarons-40th-trip.firebaseapp.com",
+  projectId: "aarons-40th-trip",
+  storageBucket: "aarons-40th-trip.firebasestorage.app",
+  messagingSenderId: "47261845760",
+  appId: "1:47261845760:web:561480356104b741b2cbe5"
+};
 
 const D = {
   cr:{name:"Guanacaste, Costa Rica",short:"Costa Rica",c:"var(--cr)",photo:"Brasilito_Bay_in_Guanacaste_(cropped).jpg",
