@@ -46,17 +46,26 @@ a{color:inherit}
 .board-i::after{content:"";position:absolute;left:8px;right:16px;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.75);border-radius:2px}
 .empty{color:#3f5f57;font-size:15px;margin:0 0 10px}
 .party{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--jungle);color:#fff6e6;padding-block:8px 10px;border-block:3px solid #12302a}
-.bar-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
-.mini{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:0;color:#fff6e6;text-shadow:2px 2px 0 #12302a;margin:0;white-space:nowrap}
+.bar-top{display:flex;align-items:flex-end;margin-bottom:10px;border-bottom:2px solid rgba(255,246,230,.2)}
+.mini{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:0;color:#fff6e6;text-shadow:2px 2px 0 #12302a;margin:0 0 10px;white-space:nowrap;max-width:0;opacity:0;overflow:hidden;transition:max-width .3s ease,opacity .25s ease,margin .3s ease}
+.party.stuck .mini{max-width:16em;opacity:1;margin-right:20px}
 .mini span{color:var(--mango);font-size:.72em;margin-left:.35em}
-.views{display:flex;gap:6px}
-.view{font:800 15px Figtree,sans-serif;border:2px solid #12302a;background:#fff6e6;color:#12302a;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
-.view[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:2px 2px 0 #12302a}
-.view:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
-.view b{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 6px;border-radius:999px;background:#12302a;color:#fff6e6;font-size:13px;text-align:center}
-.bar-ctl{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
-.bar-ctl .sep{width:2px;align-self:stretch;background:rgba(255,246,230,.35);border-radius:2px}
-@media(max-width:700px){.bar-top{flex-wrap:nowrap;gap:8px}.mini{font-size:18px}.views{gap:4px}.view{font-size:13px;padding:4px 10px;min-height:36px}.view b{font-size:12px;margin-left:2px}.bar-ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}.bar-ctl::-webkit-scrollbar{display:none}.bar-ctl>*{flex:none}.mini span{display:none}}
+.views{display:flex;gap:2px}
+.view{font:800 16px Figtree,sans-serif;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;color:rgba(255,246,230,.7);padding:6px 12px 8px;min-height:44px;cursor:pointer;white-space:nowrap}
+.view:hover{color:#fff6e6}
+.view[aria-pressed=true]{color:#fff6e6;border-bottom-color:var(--mango)}
+.view:focus-visible{outline:3px solid var(--mango);outline-offset:-3px;border-radius:6px}
+.view b{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--mango);color:#12302a;font-size:13px;text-align:center}
+.bar-ctl{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.bar-row .sep{width:2px;align-self:stretch;background:rgba(255,246,230,.35);border-radius:2px}
+.flbl{font-size:14px;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:700 14px Figtree,sans-serif;border:2px solid #12302a;background:#fff6e6;color:#12302a;border-radius:999px;padding:4px 13px;min-height:34px;cursor:pointer;white-space:nowrap}
+.pill:hover{background:var(--soft)}
+.pill[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:2px 2px 0 #12302a}
+.pill:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+@media(max-width:700px){.mini{font-size:18px}.party.stuck .mini{margin-right:12px}.mini span{display:none}.view{font-size:14px;padding:6px 8px 8px}.view b{font-size:12px;margin-left:4px}.bar-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}.bar-row::-webkit-scrollbar{display:none}.bar-row>*{flex:none}.pills{flex-wrap:nowrap}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -157,25 +166,29 @@ form textarea{min-height:72px;resize:vertical}
 <div class="party band">
   <div class="wrap">
     <div class="bar-top">
-      <p class="mini">Aaron's 40th<span>pick our beach</span></p>
+      <p class="mini" aria-hidden="true">Aaron's 40th<span>pick our beach</span></p>
       <div class="views" role="group" aria-label="Page">
         <button class="view" data-view="options" aria-pressed="true">Beach options</button>
         <button class="view" data-view="talk" aria-pressed="false">Beach talk <b id="talkn">0</b></button>
       </div>
     </div>
     <div class="bar-ctl" id="barctl">
-      <span class="lbl">Your crew</span>
-      <label class="ctl" for="ad">Adults
-        <select id="ad"><option>1</option><option selected>2</option></select></label>
-      <label class="ctl" for="kids">Kids' ages
-        <input id="kids" inputmode="numeric" placeholder="e.g. 4, 9"></label>
-      <label class="ctl" for="grp">Sharing a house
-        <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
-      <span class="sep" aria-hidden="true"></span>
-      <label class="ctl" for="ftype">Show
-        <select id="ftype"><option value="all">Everything</option><option value="resort">All-inclusive resorts</option><option value="house">Whole-group houses</option></select></label>
-      <label class="ctl" for="fplace">Place
-        <select id="fplace"></select></label>
+      <div class="bar-row">
+        <span class="lbl">Your crew</span>
+        <label class="ctl" for="ad">Adults
+          <select id="ad"><option>1</option><option selected>2</option></select></label>
+        <label class="ctl" for="kids">Kids' ages
+          <input id="kids" inputmode="numeric" placeholder="e.g. 4, 9"></label>
+        <label class="ctl" for="grp">Sharing a house
+          <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
+      </div>
+      <div class="bar-row">
+        <span class="flbl">Show</span>
+        <div class="pills" role="group" aria-label="Show" id="ftype"></div>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="flbl">Place</span>
+        <div class="pills" role="group" aria-label="Place" id="fplace"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -342,8 +355,8 @@ function render(){
   const max=ranked[0]?.v||1;
   $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${esc(x.o.name)}</b><span>${x.v} vote${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
     :`<p class="empty">No boards on the rack yet. Tap Vote on any postcard below; you can vote as many times as you like.</p>`;
-  const fp=$("#fplace");if(!fp.options.length)fp.innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");
-  fp.value=state.dest;$("#ftype").value=state.type;
+  $("#ftype").innerHTML=[["all","Everything"],["resort","All-inclusive resorts"],["house","Whole-group houses"]].map(([k,l])=>`<button class="pill" data-type="${k}" aria-pressed="${state.type==k}">${l}</button>`).join("");
+  $("#fplace").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="pill" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
   const talk=state.view=="talk";
   $("#v-options").hidden=talk;$("#v-talk").hidden=!talk;
   $("#barctl").hidden=talk;
@@ -361,6 +374,8 @@ function render(){
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.view){setView(t.dataset.view)}
+  else if(t.dataset.type){state.type=t.dataset.type;render()}
+  else if(t.dataset.dest){state.dest=t.dataset.dest;render()}
   else if(t.dataset.vote){(api||demo).vote(t.dataset.vote)}
   else if(t.dataset.cm){const id=t.dataset.cm;state.open.has(id)?state.open.delete(id):state.open.add(id);render()}
 });
@@ -379,8 +394,7 @@ function toMain(always){
 }
 if(state.view=="talk")setTimeout(()=>toMain(true),400);
 addEventListener("hashchange",()=>{const v=location.hash=="#talk"?"talk":"options";if(v!=state.view){state.view=v;render()}});
-$("#ftype").addEventListener("change",e=>{state.type=e.target.value;render()});
-$("#fplace").addEventListener("change",e=>{state.dest=e.target.value;render()});
+{const bar=document.querySelector(".party");new IntersectionObserver(([e])=>bar.classList.toggle("stuck",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector(".hero h1"))}
 ["#ad","#kids","#grp"].forEach(s=>$(s).addEventListener("input",()=>{ls.set("t40p",{a:$("#ad").value,k:$("#kids").value,g:$("#grp").value});render()}));
 const saved=ls.get("t40p",null);if(saved){$("#ad").value=saved.a;$("#kids").value=saved.k;$("#grp").value=saved.g}
 
