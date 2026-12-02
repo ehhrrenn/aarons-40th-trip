@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // One counter per option. Anyone can add exactly one vote at a time; nobody can lower or delete.
+    match /votes/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count == 1 && id.size() < 40;
+      allow update: if request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
+    // Comments: name up to 40 chars, text up to 1000, server timestamp. No edits or deletes from the site.
+    match /comments/{cid} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['optionId','name','text','ts'])
+        && request.resource.data.optionId is string && request.resource.data.optionId.size() < 40
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+        && request.resource.data.ts == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
