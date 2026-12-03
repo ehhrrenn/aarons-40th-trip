@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>frames</title>
+<style>body{margin:0;font:12px sans-serif}iframe{border:1px solid red;display:block;margin:4px 0;height:400px}</style>
+<div id="w"></div>
+<script>
+const W=document.getElementById('w');
+[375,415].forEach(w=>{const f=document.createElement('iframe');f.width=w;f.src='preview.html?fr='+Date.now();W.append(w-15+'',f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument;d.querySelector('[data-lay=list]').click();const r=d.querySelectorAll('.lrow')[1];f.contentWindow.scrollTo(0,r.getBoundingClientRect().top+f.contentWindow.scrollY-60)},800)});
+</script>
