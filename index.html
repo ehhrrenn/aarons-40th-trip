@@ -112,6 +112,7 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 .ph img{transition:transform .3s ease}.phl:hover~img,.ph:hover img{transform:scale(1.04)}
 .credit{z-index:2}
 .meta{font-size:14px;color:var(--mut);font-weight:600}
+.fly{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:13px;color:var(--mut);font-weight:600;line-height:1.35}.fly b{color:var(--ink);font-weight:800}.fly .ns{color:var(--c);font-weight:800}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .prices div{font-size:13px;color:var(--mut);line-height:1.3;background:var(--soft);border-radius:12px;padding:8px 10px}
 .prices strong{display:block;font:900 19px Figtree,sans-serif;color:var(--ink);white-space:nowrap}
@@ -236,6 +237,8 @@ form textarea{min-height:72px;resize:vertical}
           <select id="ad"><option>1</option><option selected>2</option></select></label>
         <label class="ctl" for="kids">Kids' ages
           <input id="kids" inputmode="numeric" placeholder="e.g. 4, 9"></label>
+        <label class="ctl" for="from">Flying from
+          <select id="from"><option value="sfo">SFO</option><option value="tx">San Antonio &amp; Houston</option><option value="chi">Chicago</option><option value="dc">DC area (DCA, IAD, BWI)</option><option value="none">Leave out flights</option></select></label>
         <label class="ctl" for="grp">Sharing a house
           <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
       </div>
@@ -264,7 +267,7 @@ form textarea{min-height:72px;resize:vertical}
 
 <footer class="band foot">
   <div class="wrap">
-    <p><b>Where prices come from.</b> Resort prices are Expedia week totals with taxes and fees for Aug 7 to 14, 2027, checked Dec 2, 2026 (Cancun and the newest Aruba and Turks & Caicos houses on Dec 3). "Per adult" is the 2-adult room total split in two. "Solo" is the 1-adult total. "Per kid" is what one child adds to a 2-adult room (Expedia searches with a 4-year-old and a 9-year-old). Houses are the week total for 8 adults and 3 kids, split across the adults sharing; kids aren't charged. Flights are not included. Rates change, so treat these as estimates and check the listing before booking.</p>
+    <p><b>Where prices come from.</b> Resort prices are Expedia week totals with taxes and fees for Aug 7 to 14, 2027, checked Dec 2, 2026 (Cancun and the newest Aruba and Turks & Caicos houses on Dec 3). "Per adult" is the 2-adult room total split in two. "Solo" is the 1-adult total. "Per kid" is what one child adds to a 2-adult room (Expedia searches with a 4-year-old and a 9-year-old). Houses are the week total for 8 adults and 3 kids, split across the adults sharing; kids aren't charged. Flights are round-trip economy fares per traveler from the airport picked under Flying from, checked on Expedia Dec 3, 2026: a nonstop when one exists, otherwise the cheapest fare with stops. Kids are counted at the adult fare. Rates change, so treat these as estimates and check the listing before booking.</p>
     <p><b>Photos.</b> Resort cards show the resort's main photo from Tripadvisor, linked to its Tripadvisor page. Divi Village, Majestic Elegance and the houses show their listing's main photo. If a photo can't load, the card shows a drawn beach instead. Tap the photos icon for every picture on the listing.</p>
   </div>
 </footer>
@@ -366,6 +369,8 @@ const link = o=>o.hid?`https://www.expedia.com/.h${o.hid}.Hotel-Information?chki
 const ls = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 let votes = {}, comments = [], api = null, mine = ls.get("t40h",{});
+const FROM = {sfo:"SFO",tx:"San Antonio & Houston",chi:"Chicago",dc:"the DC area"};
+const FL = {"sfo":{"cr":{"p":721,"ap":"SFO","s":"1 stop","al":"American"},"ar":{"p":627,"ap":"SFO","s":"1 stop","al":"American"},"pm":{"p":557,"ap":"SFO","s":"","al":"Alaska","x":"1 stop from $508"},"cn":{"p":725,"ap":"SFO","s":"","al":"United","x":"1 stop from $583"},"tc":{"p":625,"ap":"SFO","s":"1 stop","al":"American"}},"tx":{"cr":{"p":1211,"ap":"Houston (IAH)","s":"","al":"United","x":"1 stop from San Antonio $617"},"ar":{"p":895,"ap":"Houston (IAH)","s":"","al":"United","x":"1 stop from San Antonio $633"},"pm":{"p":692,"ap":"Houston","s":"","al":"Southwest or United","x":"1 stop from San Antonio $597"},"cn":{"p":533,"ap":"Houston (IAH)","s":"","al":"United","x":"1 stop from $428"},"tc":{"p":835,"ap":"Houston (IAH)","s":"","al":"United","x":"with stops from $659"}},"chi":{"cr":{"p":667,"ap":"O'Hare","s":"1 stop","al":"American"},"ar":{"p":652,"ap":"O'Hare","s":"1 stop","al":"Avianca"},"pm":{"p":525,"ap":"O'Hare","s":"1 stop","al":"Volaris"},"cn":{"p":538,"ap":"O'Hare","s":"","al":"American","x":"1 stop from $518"},"tc":{"p":737,"ap":"O'Hare","s":"1 stop","al":"American"}},"dc":{"cr":{"p":370,"ap":"BWI","s":"1 to 2 stops","al":"American"},"ar":{"p":880,"ap":"Dulles","s":"","al":"United","x":"with stops from $458"},"pm":{"p":463,"ap":"DCA","s":"1 stop","al":"American"},"cn":{"p":586,"ap":"BWI","s":"","al":"Frontier"},"tc":{"p":802,"ap":"Dulles","s":"","al":"United","x":"1 stop from $571"}}};
 const state = {lay:ls.get("t40l","cards")=="list"?"list":"cards",type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
 
 /* store: demo (this browser only) or Firebase */
@@ -388,13 +393,20 @@ async function fire(){
 }
 
 function party(){
-  const a=+$("#ad").value, kids=$("#kids").value.split(/[^0-9]+/).filter(Boolean).map(Number).filter(n=>n<18), g=+$("#grp").value;
-  return {a,kids,g};
+  const a=+$("#ad").value, kids=$("#kids").value.split(/[^0-9]+/).filter(Boolean).map(Number).filter(n=>n<18), g=+$("#grp").value, from=$("#from").value;
+  return {a,kids,g,from};
 }
+const flight=(o,p)=>FL[p.from]?.[o.dest]||null;
+const fare=(o,p)=>flight(o,p)?.p||0;
 function cost(o,p){
-  if(o.type=="house") return o.total/p.g*p.a;
+  const f=fare(o,p)*(p.a+p.kids.length);
+  if(o.type=="house") return o.total/p.g*p.a+f;
   const adults=p.a==1?o.solo:o.dbl;
-  return adults+p.kids.reduce((t,k)=>t+(k<=6?o.k4:o.k9),0);
+  return adults+p.kids.reduce((t,k)=>t+(k<=6?o.k4:o.k9),0)+f;
+}
+function flyLine(o,p){
+  const f=flight(o,p); if(!f) return "";
+  return `<div class="fly"><span>Flights from ${esc(f.ap)}: <b>${usd(f.p)}</b> round trip each</span><span class="${f.s?"":"ns"}">${f.s?esc(f.s):"Nonstop"}${f.al?` · ${esc(f.al)}`:""}</span>${f.x?`<span>${esc(f.x)}</span>`:""}</div>`;
 }
 
 
@@ -423,15 +435,16 @@ function commentBox(id){
 }
 
 function card(o,p){
-  const d=D[o.dest], n=comments.filter(c=>c.optionId==o.id).length, url=link(o), you=cost(o,p);
+  const d=D[o.dest], n=comments.filter(c=>c.optionId==o.id).length, url=link(o), you=cost(o,p), F=fare(o,p);
   const prices=o.type=="house"
-    ? `<div><strong>${usd(o.total)}</strong>whole house, week</div><div><strong>${usd(o.total/p.g)}</strong>per adult (${p.g} sharing)</div><div><strong>$0</strong>per kid</div>`
-    : `<div><strong>${usd(o.dbl/2)}</strong>per adult, sharing</div><div><strong>${usd(o.solo)}</strong>solo</div><div><strong>${o.k4==o.k9?usd(o.k4):usd(o.k4)+" / "+usd(o.k9)}</strong>per kid${o.k4==o.k9?"":" (age 4 / 9)"}</div>`;
+    ? `<div><strong>${usd(o.total)}</strong>whole house, week</div><div><strong>${usd(o.total/p.g+F)}</strong>per adult (${p.g} sharing)${F?", with flight":""}</div><div><strong>${usd(F)}</strong>per kid${F?", flight only":""}</div>`
+    : `<div><strong>${usd(o.dbl/2+F)}</strong>per adult, sharing${F?", with flight":""}</div><div><strong>${usd(o.solo+F)}</strong>solo${F?", with flight":""}</div><div><strong>${o.k4==o.k9?usd(o.k4+F):usd(o.k4+F)+" / "+usd(o.k9+F)}</strong>per kid${o.k4==o.k9?"":" (age 4 / 9)"}${F?", with flight":""}</div>`;
   const who=`${p.a} adult${p.a>1?"s":""}${p.kids.length?` + ${p.kids.length} kid${p.kids.length>1?"s":""}`:""}`;
   return `<article class="card" style="--c:${d.c}"><span class="stamp">${o.type=="house"?"House":"Resort"}<i>${esc(d.short)}</i></span>${photo(o)}<div class="body">
     <h3>${url?`<a href="${url}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</h3>
     <div class="meta">${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
     <div class="prices">${prices}</div>
+    ${flyLine(o,p)}
     <div class="you"><span>Total (${who})</span><strong>${usd(you)}</strong></div>
     <div class="pc"><div class="pro"><h4>Pros</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <div class="acts">
@@ -446,7 +459,8 @@ function card(o,p){
 function row(o,p){
   const d=D[o.dest], n=comments.filter(c=>c.optionId==o.id).length, url=link(o), x=pic(o);
   const who=`${p.a} adult${p.a>1?"s":""}${p.kids.length?` + ${p.kids.length} kid${p.kids.length>1?"s":""}`:""}`;
-  const price=o.type=="house"?`<b>${usd(o.total/p.g)}</b> per adult (${p.g} sharing)`:`<b>${usd(o.dbl/2)}</b> per adult, sharing · <b>${usd(o.solo)}</b> solo`;
+  const F=fare(o,p), fl=flight(o,p);
+  const price=(o.type=="house"?`<b>${usd(o.total/p.g+F)}</b> per adult (${p.g} sharing)`:`<b>${usd(o.dbl/2+F)}</b> per adult, sharing · <b>${usd(o.solo+F)}</b> solo`)+(fl?` · flights from ${esc(fl.ap)} included, ${fl.s?esc(fl.s):"nonstop"}`:"");
   const th=`${beach(d.c)}<img src="${x.src}" alt="${esc(x.alt)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`;
   return `<article class="lrow" style="--c:${d.c}">
     ${url?`<a class="lth" href="${url}" target="_blank" rel="noopener" tabindex="-1">${th}</a>`:`<div class="lth">${th}</div>`}
@@ -516,8 +530,8 @@ function toMain(always){
 if(state.view=="talk")setTimeout(()=>toMain(true),400);
 addEventListener("hashchange",()=>{const v=location.hash=="#talk"?"talk":"options";if(v!=state.view){state.view=v;render()}});
 {const bar=document.querySelector(".party");new IntersectionObserver(([e])=>bar.classList.toggle("stuck",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector(".hero h1"))}
-["#ad","#kids","#grp"].forEach(s=>$(s).addEventListener("input",()=>{ls.set("t40p",{a:$("#ad").value,k:$("#kids").value,g:$("#grp").value});render()}));
-const saved=ls.get("t40p",null);if(saved){$("#ad").value=saved.a;$("#kids").value=saved.k;$("#grp").value=saved.g}
+["#ad","#kids","#grp","#from"].forEach(s=>$(s).addEventListener("input",()=>{ls.set("t40p",{a:$("#ad").value,k:$("#kids").value,g:$("#grp").value,f:$("#from").value});render()}));
+const saved=ls.get("t40p",null);if(saved){$("#ad").value=saved.a;$("#kids").value=saved.k;$("#grp").value=saved.g;if(FL[saved.f]||saved.f=="none")$("#from").value=saved.f}
 
 if(FIREBASE_CONFIG){fire().then(a=>{api=a}).catch(()=>{$("#demo").hidden=false;$("#demo").textContent="Couldn't reach the shared database, so hearts are saved only in this browser for now.";demo.load()})}
 else{$("#demo").hidden=false;demo.load()}
