@@ -79,7 +79,7 @@ a{color:inherit}
   .party.open .bar-ctl{max-height:calc(75vh - 60px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:2px}}
 @media(max-width:560px){.view .w{display:none}}
 .ftoggle .fi{display:none}
-@media(max-width:400px){.ftoggle .w{display:none}.ftoggle .fi{display:block}.ftoggle{padding:4px 9px;gap:4px}.view{padding:6px 6px 8px}.party.stuck .mini{margin-right:8px}}
+@media(max-width:440px){.ftoggle .w{display:none}.ftoggle .fi{display:block}.ftoggle{padding:4px 9px;gap:4px}.view{padding:6px 6px 8px}.party.stuck .mini{margin-right:8px}}
 @media(max-width:380px){.mini{font-size:15px}.view{padding:6px 5px 8px}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;font-weight:400;color:var(--mango)}
@@ -144,6 +144,32 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 form{display:grid;gap:8px}
 form input,form textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;width:100%}
 form textarea{min-height:72px;resize:vertical}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 18px}
+.lcount{margin:0;font-size:15px;font-weight:700;color:var(--mut)}
+.lay{display:inline-flex;border:2px solid var(--edge);border-radius:999px;background:var(--card);padding:3px;gap:2px}
+.lay button{display:inline-flex;align-items:center;gap:6px;font:800 14px Figtree,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;padding:5px 14px;min-height:34px;cursor:pointer}
+.lay button svg{width:16px;height:16px;flex:none}
+.lay button[aria-pressed=true]{background:var(--jungle);color:#fff}
+.lay button:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+.grid.list{display:flex;flex-direction:column;gap:14px}
+.lrow{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto auto;grid-template-areas:"th info you acts" "cm cm cm cm";align-items:center;gap:0 18px;background:var(--card);border:3px solid var(--edge);border-radius:16px;box-shadow:4px 4px 0 var(--c);padding:10px 14px 10px 10px}
+.lth{grid-area:th;position:relative;width:104px;height:78px;border-radius:10px;overflow:hidden;background:var(--c);border:2px solid var(--edge)}
+.lth svg,.lth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.linfo{grid-area:info;min-width:0;display:flex;flex-direction:column;gap:3px}
+.linfo h3{font-size:18px;line-height:1.15}
+.linfo h3 a{color:inherit;text-decoration:none}
+.linfo h3 a:hover{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+.tag{display:inline-block;background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.lsub{font-size:13px;color:var(--mut);font-weight:600}
+.lsub a{color:inherit}
+.lsub b{color:var(--ink);font-weight:900;white-space:nowrap}
+.lyou{grid-area:you;text-align:right;font-size:12px;font-weight:700;color:var(--mut);line-height:1.2;white-space:nowrap}
+.lyou strong{display:block;font:900 22px Figtree,sans-serif;color:var(--ink)}
+.lrow .acts{grid-area:acts;margin:0;flex-wrap:nowrap;gap:8px}
+.lrow .btn{min-height:40px;padding:7px 13px;font-size:14px}
+.lrow .cm{grid-area:cm;margin-top:10px}
+@media(max-width:760px){.lrow{grid-template-columns:84px minmax(0,1fr) auto;grid-template-areas:"th info info" "th you acts" "cm cm cm";gap:6px 12px;align-items:start}.lth{width:84px;height:84px}.lyou{text-align:left;align-self:center;min-width:0}.lyou .who{display:none}.lrow .acts{justify-self:end;align-self:center}}
+@media(max-width:440px){.lrow{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"th info" "you acts" "cm cm"}.lth{width:72px;height:72px}.lyou strong{font-size:20px}.lrow .btn{padding:6px 11px}}
 .general{max-width:820px;margin:0 auto;background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--mango);padding:18px 20px}
 .general h2{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:0;font-size:30px;margin-bottom:8px;color:var(--pink)}
 .general .cm{border-top:0;padding-top:0}
@@ -222,6 +248,7 @@ form textarea{min-height:72px;resize:vertical}
   <div class="wrap">
     <div id="v-options">
       <div class="dests" id="dests"></div>
+      <div class="lhead"><p class="lcount" id="lcount"></p><div class="lay" role="group" aria-label="Layout"><button data-lay="cards" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/></svg>Cards</button><button data-lay="list" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="2.6" width="8.5" height="1.8" rx=".9" fill="currentColor"/><rect x="1.5" y="6.5" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="7.1" width="8.5" height="1.8" rx=".9" fill="currentColor"/><rect x="1.5" y="11" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="11.6" width="8.5" height="1.8" rx=".9" fill="currentColor"/></svg>List</button></div></div>
       <div class="grid" id="cards"></div>
     </div>
     <section class="general" id="v-talk" hidden>
@@ -336,7 +363,7 @@ const link = o=>o.hid?`https://www.expedia.com/.h${o.hid}.Hotel-Information?chki
 const ls = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 let votes = {}, comments = [], api = null, mine = ls.get("t40h",{});
-const state = {type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
+const state = {lay:ls.get("t40l","cards")=="list"?"list":"cards",type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
 
 /* store: demo (this browser only) or Firebase */
 const demo = {
@@ -368,16 +395,20 @@ function cost(o,p){
 }
 
 
-function photo(o){
+function pic(o){
   const d=D[o.dest], f=d.photo, own=TA[o.id], mine=MINE[o.id];
-  const src=mine?mine:own?`https://dynamic-media-cdn.tripadvisor.com/media/photo-o/${own[0]}?w=900&h=600&s=1`:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=900";
-  const page=mine?link(o):own?"https://www.tripadvisor.com/"+own[1]:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f);
-  const url=link(o);
+  return {src:mine?mine:own?`https://dynamic-media-cdn.tripadvisor.com/media/photo-o/${own[0]}?w=900&h=600&s=1`:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=900",
+    page:mine?link(o):own?"https://www.tripadvisor.com/"+own[1]:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f),
+    label:mine?"listing":own?"Tripadvisor":"Wikimedia Commons", alt:own||mine?o.name:"Beach in "+d.short};
+}
+const beach=c=>`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="190" fill="${c}"/><circle cx="300" cy="96" r="44" fill="#fff1a8"/><rect x="250" y="96" width="100" height="6" fill="${c}"/><rect x="250" y="110" width="100" height="8" fill="${c}"/><path d="M0 118 H400 V190 H0Z" fill="#18c7d3"/><path d="M0 160 C120 146 260 172 400 154 V190 H0Z" fill="#ffe4a8"/><path d="M60 170 C56 130 62 100 76 70 L82 72 C70 100 66 130 68 170Z" fill="#12302a"/><g fill="#12302a" transform="translate(79 71)"><path d="M0 0 C24 -4 48 4 66 20 C46 12 22 10 0 0Z"/><path d="M0 0 C-24 -4 -48 4 -66 20 C-46 12 -22 10 0 0Z"/><path d="M0 0 C18 -18 40 -24 58 -20 C38 -14 18 -8 0 0Z"/><path d="M0 0 C-18 -18 -40 -24 -58 -20 C-38 -14 -18 -8 0 0Z"/></g></svg>`;
+function photo(o){
+  const d=D[o.dest], x=pic(o), url=link(o);
   return `<div class="ph">
-    <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="190" fill="${d.c}"/><circle cx="300" cy="96" r="44" fill="#fff1a8"/><rect x="250" y="96" width="100" height="6" fill="${d.c}"/><rect x="250" y="110" width="100" height="8" fill="${d.c}"/><path d="M0 118 H400 V190 H0Z" fill="#18c7d3"/><path d="M0 160 C120 146 260 172 400 154 V190 H0Z" fill="#ffe4a8"/><path d="M60 170 C56 130 62 100 76 70 L82 72 C70 100 66 130 68 170Z" fill="#12302a"/><g fill="#12302a" transform="translate(79 71)"><path d="M0 0 C24 -4 48 4 66 20 C46 12 22 10 0 0Z"/><path d="M0 0 C-24 -4 -48 4 -66 20 C-46 12 -22 10 0 0Z"/><path d="M0 0 C18 -18 40 -24 58 -20 C38 -14 18 -8 0 0Z"/><path d="M0 0 C-18 -18 -40 -24 -58 -20 C-38 -14 -18 -8 0 0Z"/></g></svg>
-    <img src="${src}" alt="${own||mine?esc(o.name):"Beach in "+esc(d.short)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">
+    ${beach(d.c)}
+    <img src="${x.src}" alt="${esc(x.alt)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">
  ${url?`<a class="phl" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>`:""}
-    <a class="credit" href="${page}" target="_blank" rel="noopener">Photo: ${mine?"listing":own?"Tripadvisor":"Wikimedia Commons"}</a></div>`;
+    <a class="credit" href="${x.page}" target="_blank" rel="noopener">Photo: ${x.label}</a></div>`;
 }
 
 function heart(o){const on=!!mine[o.id];return `<button class="btn vote" data-vote="${o.id}" aria-pressed="${on}" aria-label="${on?"Remove heart from":"Heart"} ${esc(o.name)}"><svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.8 1.2 5.2 3.1C13.4 5.2 15 4 17.2 4c3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/></svg><b>${votes[o.id]||0}</b></button>`}
@@ -409,6 +440,26 @@ function card(o,p){
   </div></article>`;
 }
 
+function row(o,p){
+  const d=D[o.dest], n=comments.filter(c=>c.optionId==o.id).length, url=link(o), x=pic(o);
+  const who=`${p.a} adult${p.a>1?"s":""}${p.kids.length?` + ${p.kids.length} kid${p.kids.length>1?"s":""}`:""}`;
+  const price=o.type=="house"?`<b>${usd(o.total/p.g)}</b> per adult (${p.g} sharing)`:`<b>${usd(o.dbl/2)}</b> per adult, sharing · <b>${usd(o.solo)}</b> solo`;
+  const th=`${beach(d.c)}<img src="${x.src}" alt="${esc(x.alt)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`;
+  return `<article class="lrow" style="--c:${d.c}">
+    ${url?`<a class="lth" href="${url}" target="_blank" rel="noopener" tabindex="-1">${th}</a>`:`<div class="lth">${th}</div>`}
+    <div class="linfo"><h3>${url?`<a href="${url}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</h3>
+      <div class="lsub"><span class="tag">${o.type=="house"?"House":"Resort"}</span>${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
+      <div class="lsub">${price} · <a href="${x.page}" target="_blank" rel="noopener">Photo: ${x.label}</a></div></div>
+    <div class="lyou">Total<span class="who"> (${who})</span><strong>${usd(cost(o,p))}</strong></div>
+    <div class="acts">
+      ${heart(o)}
+      <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}" aria-label="Comments on ${esc(o.name)}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.2 2.6V11h-.3A1.5 1.5 0 0 1 2 9.5z" fill="currentColor"/></svg>${n}</button>
+      ${url?`<a class="btn" href="${url}" target="_blank" rel="noopener" aria-label="Photos of ${esc(o.name)}" title="Photos"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10.6" cy="6" r="1.4" fill="currentColor"/><path d="M2.5 12.5 6.2 8l2.6 3 1.7-1.8 3 3.3z" fill="currentColor"/></svg></a>`:""}
+    </div>
+    ${state.open.has(o.id)?`<div class="cm">${commentBox(o.id)}</div>`:""}
+  </article>`;
+}
+
 function render(){
   const p=party();
   const ranked=O.map(o=>({o,v:votes[o.id]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
@@ -427,7 +478,10 @@ function render(){
   $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul class="facts">${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="pc"><div class="pro"><h4>Pros</h4><ul>${d.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${d.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`).join("");
   const list=O.filter(o=>(state.type=="all"||o.type==state.type||(state.type=="allin"&&o.allin))&&(state.dest=="all"||o.dest==state.dest));
   const keep=document.activeElement?.closest?.("form")?.dataset.id;
-  $("#cards").innerHTML=list.map(o=>card(o,p)).join("");
+  const grid=$("#cards");grid.classList.toggle("list",state.lay=="list");
+  grid.innerHTML=list.map(o=>state.lay=="list"?row(o,p):card(o,p)).join("");
+  $("#lcount").textContent=`${list.length} option${list.length==1?"":"s"}`;
+  document.querySelectorAll("[data-lay]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lay==state.lay));
   $("#cm-general").innerHTML=commentBox("general");
   if(keep){const f=document.querySelector(`form[data-id="${keep}"] textarea`);f&&f.focus()}
 }
@@ -437,6 +491,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.id=="ftoggle"){const p=t.closest(".party"),o=!p.classList.contains("open");p.classList.toggle("open",o);t.setAttribute("aria-expanded",o)}
   else if(t.dataset.view){setView(t.dataset.view)}
+  else if(t.dataset.lay){state.lay=t.dataset.lay;ls.set("t40l",state.lay);render()}
   else if(t.dataset.type){state.type=t.dataset.type;render()}
   else if(t.dataset.dest){state.dest=t.dataset.dest;render()}
   else if(t.dataset.vote){const id=t.dataset.vote,had=!!mine[id];if(had)delete mine[id];else mine[id]=1;ls.set("t40h",mine);render();(api||demo).vote(id,had?-1:1).catch(()=>{if(had)mine[id]=1;else delete mine[id];ls.set("t40h",mine);render()})}
