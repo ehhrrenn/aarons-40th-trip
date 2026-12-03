@@ -228,7 +228,7 @@ form textarea{min-height:72px;resize:vertical}
     </div>
     <div class="bar-ctl" id="barctl">
       <div class="bar-row">
-        <span class="lbl">Travelers</span>
+        <span class="lbl">People</span>
         <label class="ctl" for="ad">Adults
           <select id="ad"><option>1</option><option selected>2</option></select></label>
         <label class="ctl" for="kids">Kids' ages
@@ -405,7 +405,7 @@ function card(o,p){
     <h3>${url?`<a href="${url}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</h3>
     <div class="meta">${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
     <div class="prices">${prices}</div>
-    <div class="you"><span>Your crew (${who})</span><strong>${usd(you)}</strong></div>
+    <div class="you"><span>Total (${who})</span><strong>${usd(you)}</strong></div>
     <div class="pc"><div class="pro"><h4>Pros</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <div class="acts">
       ${heart(o)}
@@ -426,7 +426,7 @@ function row(o,p){
     <div class="linfo"><h3>${url?`<a href="${url}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</h3>
       <div class="lsub"><span class="tag">${o.type=="house"?"House":"Resort"}</span>${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
       <div class="lsub">${price} · <a href="${x.page}" target="_blank" rel="noopener">Photo: ${x.label}</a></div></div>
-    <div class="lyou">Your crew<span class="who"> (${who})</span><strong>${usd(cost(o,p))}</strong></div>
+    <div class="lyou">Total<span class="who"> (${who})</span><strong>${usd(cost(o,p))}</strong></div>
     <div class="acts">
       ${heart(o)}
       <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}" aria-label="Comments on ${esc(o.name)}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.2 2.6V11h-.3A1.5 1.5 0 0 1 2 9.5z" fill="currentColor"/></svg>${n}</button>

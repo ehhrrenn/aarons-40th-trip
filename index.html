@@ -202,7 +202,7 @@ form textarea{min-height:72px;resize:vertical}
     </div>
     <div class="bar-ctl" id="barctl">
       <div class="bar-row">
-        <span class="lbl">Travelers</span>
+        <span class="lbl">People</span>
         <label class="ctl" for="ad">Adults
           <select id="ad"><option>1</option><option selected>2</option></select></label>
         <label class="ctl" for="kids">Kids' ages
@@ -381,7 +381,7 @@ function card(o,p){
     <h3>${url?`<a href="${url}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</h3>
     <div class="meta">${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
     <div class="prices">${prices}</div>
-    <div class="you"><span>Your crew (${who})</span><strong>${usd(you)}</strong></div>
+    <div class="you"><span>Total (${who})</span><strong>${usd(you)}</strong></div>
     <div class="pc"><div class="pro"><h4>Pros</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <div class="acts">
       ${heart(o)}
