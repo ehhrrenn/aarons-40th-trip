@@ -73,7 +73,9 @@ a{color:inherit}
 @media(max-width:700px){.mini{font-size:18px}.party.stuck .mini{margin-right:12px}.mini span{display:none}.view{font-size:14px;padding:6px 8px 8px}.view b{font-size:12px;margin-left:4px}.bar-row{gap:6px 12px}.pill{font-size:13px;padding:3px 11px;min-height:32px}.fgroup .flbl{line-height:32px}.ctl{gap:6px}.ctl select,.ctl input{padding:4px 10px}
   .ftoggle{display:inline-flex}.party:not(.open) .bar-ctl{display:none}.party:not(.open) .bar-top{margin-bottom:0}
   .party.open .bar-ctl{max-height:calc(75vh - 60px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:2px}}
-@media(max-width:430px){.view .w{display:none}.ftoggle .w{display:none}.ftoggle{padding:4px 9px}}
+@media(max-width:560px){.view .w{display:none}}
+.ftoggle .fi{display:none}
+@media(max-width:400px){.ftoggle .w{display:none}.ftoggle .fi{display:block}.ftoggle{padding:4px 9px;gap:4px}.view{padding:6px 6px 8px}.party.stuck .mini{margin-right:8px}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -186,7 +188,7 @@ form textarea{min-height:72px;resize:vertical}
         <button class="view" data-view="options" aria-pressed="true"><span class="w">Beach </span>Options</button>
         <button class="view" data-view="talk" aria-pressed="false"><span class="w">Beach </span>Talk <b id="talkn">0</b></button>
       </div>
-      <button class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="barctl"><span>Filters</span><b id="fcount" hidden>0</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ftoggle" id="ftoggle" aria-label="Filters" aria-expanded="false" aria-controls="barctl"><span class="w">Filters</span><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.6 5.4V13l-2.8 1.4V8.4z" fill="currentColor"/></svg><b id="fcount" hidden>0</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="bar-ctl" id="barctl">
       <div class="bar-row">
