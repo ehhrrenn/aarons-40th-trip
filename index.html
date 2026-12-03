@@ -58,7 +58,7 @@ a{color:inherit}
 .view b{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--mango);color:#12302a;font-size:13px;text-align:center}
 .bar-ctl{display:flex;flex-direction:column;gap:8px}
 .ftoggle{display:none;align-items:center;gap:6px;margin:0 0 6px auto;flex:none;font:800 14px Figtree,sans-serif;color:#12302a;background:#fff6e6;border:2px solid #12302a;border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
-.ftoggle svg{width:16px;height:16px;flex:none;transition:transform .2s ease}.ftoggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.ftoggle svg{width:16px;height:16px;flex:none;transition:transform .2s ease}.ftoggle[aria-expanded=true] .ch{transform:rotate(180deg)}
 .ftoggle b{display:inline-block;min-width:1.5em;padding:0 5px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;text-align:center}
 .ftoggle:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
 .bar-row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
@@ -76,6 +76,7 @@ a{color:inherit}
 @media(max-width:560px){.view .w{display:none}}
 .ftoggle .fi{display:none}
 @media(max-width:400px){.ftoggle .w{display:none}.ftoggle .fi{display:block}.ftoggle{padding:4px 9px;gap:4px}.view{padding:6px 6px 8px}.party.stuck .mini{margin-right:8px}}
+@media(max-width:380px){.mini{font-size:15px}.view{padding:6px 5px 8px}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -188,7 +189,7 @@ form textarea{min-height:72px;resize:vertical}
         <button class="view" data-view="options" aria-pressed="true"><span class="w">Beach </span>Options</button>
         <button class="view" data-view="talk" aria-pressed="false"><span class="w">Beach </span>Talk <b id="talkn">0</b></button>
       </div>
-      <button class="ftoggle" id="ftoggle" aria-label="Filters" aria-expanded="false" aria-controls="barctl"><span class="w">Filters</span><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.6 5.4V13l-2.8 1.4V8.4z" fill="currentColor"/></svg><b id="fcount" hidden>0</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ftoggle" id="ftoggle" aria-label="Filters" aria-expanded="false" aria-controls="barctl"><span class="w">Filters</span><svg class="fi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.6 5.4V13l-2.8 1.4V8.4z" fill="currentColor"/></svg><b id="fcount" hidden>0</b><svg class="ch" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="bar-ctl" id="barctl">
       <div class="bar-row">

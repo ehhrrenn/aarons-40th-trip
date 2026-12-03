@@ -3,6 +3,6 @@
 <div id="w"></div>
 <script>
 const W=document.getElementById('w');
-[[360,0],[390,0],[360,1],[390,1]].forEach(([w,open])=>{const f=document.createElement('iframe');f.width=w;f.src='check.html?fr='+Date.now();W.append(w+(open?' open':''),f);
+[[360,0],[390,0],[360,1],[390,1]].forEach(([w,open])=>{const f=document.createElement('iframe');f.width=w+15;f.src='check.html?fr='+Date.now();W.append(w+(open?' open':''),f);
 f.onload=()=>setTimeout(()=>{const d=f.contentDocument;if(open)d.getElementById('ftoggle').click();if(open==1&&w==360){const k=d.getElementById('kids');k.value='4, 9';k.dispatchEvent(new Event('input',{bubbles:true}))}f.contentWindow.scrollTo(0,1400);},800)});
 </script>
