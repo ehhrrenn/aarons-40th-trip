@@ -1,11 +1,11 @@
 # Aaron's 40th: pick our beach
 
-A one-page site where friends browse the trip options, vote as often as they like, and comment. No accounts needed.
+A one-page site where friends browse the trip options, heart their favorites, and comment. No accounts needed.
 
 - `index.html`: the whole site (GitHub Pages serves it).
 - `firestore.rules`: the database rules that keep votes and comments tidy.
 
-Until the database is connected, the page runs in preview mode and saves votes and comments only in each visitor's own browser.
+Until the database is connected, the page runs in preview mode and saves hearts and comments only in each visitor's own browser.
 
 ## Set up the shared database (Firebase, free Spark plan)
 
@@ -26,9 +26,9 @@ The web config isn't a secret; it's meant to sit in public pages. The rules are 
 
 ## What open voting means
 
-- Anyone with the link can vote as many times as they want, so the counts show enthusiasm, not a headcount.
+- Each browser can heart an option once and take it back. Someone could still add more hearts from another browser or a private window, so the counts are a good guide, not a strict headcount.
 - Anyone with the link can post a comment under any name. There's no moderation.
-- The rules stop the worst of it: votes only go up by one at a time, nobody can lower or delete a count, and comments are capped at 1,000 characters.
+- The rules stop the worst of it: hearts only move up or down by one at a time, never below zero, and nobody can delete a count, and comments are capped at 1,000 characters.
 - To remove a comment or reset a count, open Firestore in the Firebase console and delete the document.
 - Usage stays well inside the free plan for a group of friends.
 

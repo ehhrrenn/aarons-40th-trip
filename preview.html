@@ -121,9 +121,14 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
 .btn{font:800 15px Figtree,sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn:hover{background:var(--soft)}
-.vote{background:var(--pink);color:#fff;box-shadow:3px 3px 0 var(--edge)}
-.vote:hover{background:#ff2a70}
-.vote b{background:#fff;color:#12302a;border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
+.vote{background:var(--card);color:var(--pink);box-shadow:3px 3px 0 var(--edge)}
+.vote:hover{background:var(--soft)}
+.vote b{background:var(--pink);color:#fff;border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
+.vote .hrt{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;flex:none}
+.vote[aria-pressed="true"]{background:var(--pink);color:#fff}
+.vote[aria-pressed="true"]:hover{background:#ff2a70}
+.vote[aria-pressed="true"] .hrt{fill:currentColor}
+.vote[aria-pressed="true"] b{background:#fff;color:#12302a}
 .vote:active{transform:translate(3px,3px);box-shadow:none}
 .btn:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
 .cm{border-top:2px dashed var(--edge);padding-top:12px;font-size:14px}
@@ -195,9 +200,9 @@ form textarea{min-height:72px;resize:vertical}
   <div class="wrap">
     <div>
       <h1>Aaron's 40th <span>pick our beach</span></h1>
-      <div class="chips"><span class="chip">Aug 7 to 14, 2027</span><span class="chip alt">Vote as often as you like</span></div>
-      <p>Browse every option, vote and leave comments. Set your party in the green bar to see what each place would cost you.</p>
-      <div class="demo" id="demo" hidden>Preview of the list view. Votes and comments here stay in this browser and don't count.</div>
+      <div class="chips"><span class="chip">Aug 7 to 14, 2027</span><span class="chip alt">Heart your favorites</span></div>
+      <p>Browse every option, heart your favorites and leave comments. Set your party in the green bar to see what each place would cost you.</p>
+      <div class="demo" id="demo" hidden>Preview of the list view. Hearts and comments here stay in this browser and don't count.</div>
     </div>
     <section class="board" aria-labelledby="bh">
       <h2 id="bh">Surf rack standings</h2>
@@ -329,13 +334,13 @@ const usd = n=>"$"+Math.round(n).toLocaleString("en-US");
 const link = o=>o.hid?`https://www.expedia.com/.h${o.hid}.Hotel-Information?chkin=2027-08-07&chkout=2027-08-14&rm1=${o.type=="house"?"a8:c4:c6:c9":"a2"}`:"";
 const ls = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let votes = {}, comments = [], api = null;
+let votes = {}, comments = [], api = null, mine = ls.get("t40h",{});
 const state = {lay:ls.get("t40l","cards")=="list"?"list":"cards",type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
 
 /* store: demo (this browser only) or Firebase */
 const demo = {
   load(){votes=ls.get("t40v",{});comments=ls.get("t40c",[]);render()},
-  vote(id){votes[id]=(votes[id]||0)+1;ls.set("t40v",votes);render()},
+  vote(id,d){votes[id]=Math.max(0,(votes[id]||0)+d);ls.set("t40v",votes);render();return Promise.resolve()},
   comment(id,name,text){comments.push({optionId:id,name,text,ts:Date.now()});ls.set("t40c",comments);render()}
 };
 async function fire(){
@@ -346,7 +351,7 @@ async function fire(){
   fs.onSnapshot(fs.collection(db,"votes"),s=>{votes={};s.forEach(d=>votes[d.id]=d.data().count||0);render()});
   fs.onSnapshot(fs.query(fs.collection(db,"comments"),fs.orderBy("ts")),s=>{comments=s.docs.map(d=>{const x=d.data();return{...x,ts:x.ts?.toMillis?.()??Date.now()}});render()});
   return {
-    vote:id=>fs.setDoc(fs.doc(db,"votes",id),{count:fs.increment(1)},{merge:true}),
+    vote:(id,d)=>d>0?fs.setDoc(fs.doc(db,"votes",id),{count:fs.increment(1)},{merge:true}):fs.updateDoc(fs.doc(db,"votes",id),{count:fs.increment(-1)}),
     comment:(id,name,text)=>fs.addDoc(fs.collection(db,"comments"),{optionId:id,name,text,ts:fs.serverTimestamp()})
   };
 }
@@ -378,6 +383,8 @@ function photo(o){
     <a class="credit" href="${x.page}" target="_blank" rel="noopener">Photo: ${x.label}</a></div>`;
 }
 
+function heart(o){const on=!!mine[o.id];return `<button class="btn vote" data-vote="${o.id}" aria-pressed="${on}" aria-label="${on?"Remove heart from":"Heart"} ${esc(o.name)}"><svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.8 1.2 5.2 3.1C13.4 5.2 15 4 17.2 4c3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/></svg><b>${votes[o.id]||0}</b></button>`}
+
 function commentBox(id){
   const list=comments.filter(c=>c.optionId==id);
   return `<ol>${list.map(c=>`<li><b>${esc(c.name)}</b> <small>${new Date(c.ts).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</small><br>${esc(c.text)}</li>`).join("")||"<li>No comments yet. Start the conversation.</li>"}</ol>
@@ -397,7 +404,7 @@ function card(o,p){
     <div class="you"><span>Your crew (${who})</span><strong>${usd(you)}</strong></div>
     <div class="pc"><div class="pro"><h4>Pros</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <div class="acts">
-      <button class="btn vote" data-vote="${o.id}" aria-label="Vote for ${esc(o.name)}">Vote <b>${votes[o.id]||0}</b></button>
+      ${heart(o)}
       <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}">Comments ${n}</button>
       ${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">See photos</a>`:`<span class="meta">Found on Expedia; search the name there</span>`}
     </div>
@@ -417,7 +424,7 @@ function row(o,p){
       <div class="lsub">${price} · <a href="${x.page}" target="_blank" rel="noopener">Photo: ${x.label}</a></div></div>
     <div class="lyou">Your crew<span class="who"> (${who})</span><strong>${usd(cost(o,p))}</strong></div>
     <div class="acts">
-      <button class="btn vote" data-vote="${o.id}" aria-label="Vote for ${esc(o.name)}">Vote <b>${votes[o.id]||0}</b></button>
+      ${heart(o)}
       <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}" aria-label="Comments on ${esc(o.name)}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.2 2.6V11h-.3A1.5 1.5 0 0 1 2 9.5z" fill="currentColor"/></svg>${n}</button>
     </div>
     ${state.open.has(o.id)?`<div class="cm">${commentBox(o.id)}</div>`:""}
@@ -428,8 +435,8 @@ function render(){
   const p=party();
   const ranked=O.map(o=>({o,v:votes[o.id]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
   const max=ranked[0]?.v||1;
-  $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${esc(x.o.name)}</b><span>${x.v} vote${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
-    :`<p class="empty">No boards on the rack yet. Tap Vote on any postcard below; you can vote as many times as you like.</p>`;
+  $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${esc(x.o.name)}</b><span>${x.v} heart${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
+    :`<p class="empty">No boards on the rack yet. Tap the heart on any postcard below to favorite it, and tap again to take it back.</p>`;
   $("#ftype").innerHTML=[["all","Everything"],["resort","All-inclusive resorts"],["house","Whole-group houses"]].map(([k,l])=>`<button class="pill" data-type="${k}" aria-pressed="${state.type==k}">${l}</button>`).join("");
   $("#fplace").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="pill" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
   const talk=state.view=="talk";
@@ -457,7 +464,7 @@ document.addEventListener("click",e=>{
   else if(t.dataset.lay){state.lay=t.dataset.lay;ls.set("t40l",state.lay);render()}
   else if(t.dataset.type){state.type=t.dataset.type;render()}
   else if(t.dataset.dest){state.dest=t.dataset.dest;render()}
-  else if(t.dataset.vote){(api||demo).vote(t.dataset.vote)}
+  else if(t.dataset.vote){const id=t.dataset.vote,had=!!mine[id];if(had)delete mine[id];else mine[id]=1;ls.set("t40h",mine);render();(api||demo).vote(id,had?-1:1).catch(()=>{if(had)mine[id]=1;else delete mine[id];ls.set("t40h",mine);render()})}
   else if(t.dataset.cm){const id=t.dataset.cm;state.open.has(id)?state.open.delete(id):state.open.add(id);render()}
 });
 document.addEventListener("submit",e=>{
@@ -479,7 +486,7 @@ addEventListener("hashchange",()=>{const v=location.hash=="#talk"?"talk":"option
 ["#ad","#kids","#grp"].forEach(s=>$(s).addEventListener("input",()=>{ls.set("t40p",{a:$("#ad").value,k:$("#kids").value,g:$("#grp").value});render()}));
 const saved=ls.get("t40p",null);if(saved){$("#ad").value=saved.a;$("#kids").value=saved.k;$("#grp").value=saved.g}
 
-if(FIREBASE_CONFIG){fire().then(a=>{api=a}).catch(()=>{$("#demo").hidden=false;$("#demo").textContent="Couldn't reach the shared database, so votes are saved only in this browser for now.";demo.load()})}
+if(FIREBASE_CONFIG){fire().then(a=>{api=a}).catch(()=>{$("#demo").hidden=false;$("#demo").textContent="Couldn't reach the shared database, so hearts are saved only in this browser for now.";demo.load()})}
 else{$("#demo").hidden=false;demo.load()}
 }
 </script>
