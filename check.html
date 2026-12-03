@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aaron's 40th Trip Vote</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a 40th among friends, loud and happy
+   IDEA a beach-club postcard rack: every option is a postcard with a stamp, votes are surfboards on the rack
+   PICTURE a full-width sunset lagoon with a striped retro sun, palms and monstera; standings drawn as surfboards
+   COLOUR sand ground, jungle ink, hibiscus pink for action, mango and lagoon as support; one colour per destination
+   TYPE Shrikhand for the big name + Figtree 800/400
+   LAYOUT laptop: title on the sky left, surfboard standings right, sticky wristband party bar; phone: title, standings, bar, postcards */
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#0a2a2a);--ink:light-dark(#12302a,#fff3dd);--mut:light-dark(#3f5f57,#b9d6cd);--card:light-dark(#ffffff,#0f3a39);--soft:light-dark(#ffecc7,#134846);--edge:light-dark(#12302a,#fff3dd);--pink:#ff3d7f;--mango:#ffb627;--lagoon:#00b3c6;--jungle:#0f5c46;--cr:#1f9a52;--ar:#00a9c2;--pm:#f28a1c;--tc:#6a5cf0;--cn:#2f6fe4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;overflow:hidden;color:#12302a;padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px));padding-bottom:clamp(110px,12vw,170px)}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.hero h1{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:0;color:#fff6e6;text-shadow:4px 4px 0 #12302a}
+.hero h1 span{display:block;font-size:.62em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:#12302a;color:#fff6e6;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
+.chip.alt{background:#fff6e6;color:#12302a;border:2px solid #12302a}
+.hero .sub{background:none;border:0;padding:0;margin:2px 0 14px;font-size:15px;font-weight:600;color:#3f5f57}
+.hero .wrap>div>p{margin:16px 0 0;max-width:30em;font-size:17px;font-weight:600;background:rgba(255,246,230,.9);border:2px solid #12302a;border-radius:14px;padding:10px 14px}
+.demo{margin-top:12px;background:#12302a;color:#ffe08a;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.board{background:#fff6e6;border:3px solid #12302a;border-radius:22px;box-shadow:6px 6px 0 #12302a;padding:18px 18px 10px}
+.board h2{font-size:24px;margin-bottom:4px;color:#12302a}
+.board .sub{font-size:14px;color:#3f5f57;margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:12px}
+.row b{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#12302a}
+.row span{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:#12302a}
+.rack{grid-column:1/-1;height:20px}
+.board-i{display:block;height:100%;min-width:44px;border:2px solid #12302a;border-radius:6px 999px 999px 6px;position:relative;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.board-i::after{content:"";position:absolute;left:8px;right:16px;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.75);border-radius:2px}
+.empty{color:#3f5f57;font-size:15px;margin:0 0 10px}
+.party{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--jungle);color:#fff6e6;padding-block:8px 10px;border-block:3px solid #12302a}
+.bar-top{display:flex;align-items:flex-end;margin-bottom:10px;border-bottom:2px solid rgba(255,246,230,.2)}
+.mini{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:0;color:#fff6e6;text-shadow:2px 2px 0 #12302a;margin:0 0 10px;white-space:nowrap;max-width:0;opacity:0;overflow:hidden;transition:max-width .3s ease,opacity .25s ease,margin .3s ease}
+.party.stuck .mini{max-width:16em;opacity:1;margin-right:20px}
+.mini span{color:var(--mango);font-size:.72em;margin-left:.35em}
+.views{display:flex;gap:2px}
+.view{font:800 16px Figtree,sans-serif;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;color:rgba(255,246,230,.7);padding:6px 12px 8px;min-height:44px;cursor:pointer;white-space:nowrap}
+.view:hover{color:#fff6e6}
+.view[aria-pressed=true]{color:#fff6e6;border-bottom-color:var(--mango)}
+.view:focus-visible{outline:3px solid var(--mango);outline-offset:-3px;border-radius:6px}
+.view b{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--mango);color:#12302a;font-size:13px;text-align:center}
+.bar-ctl{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.fgroup{display:flex;align-items:flex-start;gap:6px 8px;min-width:0;max-width:100%}.fgroup .flbl{line-height:34px;flex:none}
+.bar-row:last-child{column-gap:24px}
+.flbl{font-size:14px;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.pill{font:700 14px Figtree,sans-serif;border:2px solid #12302a;background:#fff6e6;color:#12302a;border-radius:999px;padding:4px 13px;min-height:34px;cursor:pointer;white-space:nowrap}
+.pill:hover{background:var(--soft)}
+.pill[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:2px 2px 0 #12302a}
+.pill:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+@media(max-width:700px){.mini{font-size:18px}.party.stuck .mini{margin-right:12px}.mini span{display:none}.view{font-size:14px;padding:6px 8px 8px}.view b{font-size:12px;margin-left:4px}.bar-row{gap:6px 12px}.pill{font-size:13px;padding:3px 11px;min-height:32px}.fgroup .flbl{line-height:32px}.ctl{gap:6px}.ctl select,.ctl input{padding:4px 10px}}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
+.party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
+.ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.ctl select,.ctl input{font:700 16px Figtree,sans-serif;max-width:14em;color:#12302a;background:#fff6e6;border:2px solid #12302a;border-radius:999px;padding:6px 12px}
+.ctl input{width:8em}
+main.band{padding-top:clamp(28px,4vw,48px)}
+.dests{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin:22px 0 34px}
+.dests{gap:26px}
+.dest{position:relative;background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--c);padding:16px 18px 18px;font-size:15px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dest h3{font-size:22px;color:var(--c)}
+.dest .facts{margin:0;padding-left:18px}
+.dest .facts li{margin-bottom:4px}
+.dest .pc{grid-template-columns:minmax(0,1fr);gap:8px;border-top:2px dashed var(--edge);padding-top:12px}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{position:relative;background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--c);display:flex;flex-direction:column}
+.ph{position:relative;height:190px;margin:10px 10px 0;border-radius:12px;overflow:hidden;background:var(--c);border:2px solid var(--edge)}
+.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;right:-10px;top:-14px;z-index:2;background:var(--c);color:#fff;font:800 13px/1.1 Figtree,sans-serif;text-align:center;width:78px;padding:12px 6px;transform:rotate(7deg);outline:2px dashed rgba(255,255,255,.85);outline-offset:-6px;border-radius:3px;box-shadow:2px 2px 0 #12302a}
+.stamp i{display:block;font-style:normal;font-family:Shrikhand,Georgia,serif;font-size:16px;font-weight:400;margin-top:2px}
+.credit{position:absolute;right:8px;bottom:6px;font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:1px 7px;border-radius:999px;text-decoration:none}
+.body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:22px}
+.body h3 a{color:inherit;text-decoration:none}
+.body h3 a:hover{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+.phl{position:absolute;inset:0;z-index:1}
+.ph img{transition:transform .3s ease}.phl:hover~img,.ph:hover img{transform:scale(1.04)}
+.credit{z-index:2}
+.meta{font-size:14px;color:var(--mut);font-weight:600}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prices div{font-size:13px;color:var(--mut);line-height:1.3;background:var(--soft);border-radius:12px;padding:8px 10px}
+.prices strong{display:block;font:900 19px Figtree,sans-serif;color:var(--ink);white-space:nowrap}
+.you{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;background:var(--c);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.you strong{font:900 24px Figtree,sans-serif;white-space:nowrap}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:14px}
+.pc ul{margin:4px 0 0;padding:0;list-style:none}
+.pc li{position:relative;padding-left:20px;margin-bottom:3px}
+.pc li::before{position:absolute;left:0;top:0;font-weight:900}
+.pro li::before{content:"+";color:var(--cr)}
+.con li::before{content:"\2013";color:var(--pink)}
+.pc h4{margin:0;font-size:14px;font-weight:900}
+@media(max-width:420px){.pc{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+.btn{font:800 15px Figtree,sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--soft)}
+.vote{background:var(--pink);color:#fff;box-shadow:3px 3px 0 var(--edge)}
+.vote:hover{background:#ff2a70}
+.vote b{background:#fff;color:#12302a;border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
+.vote:active{transform:translate(3px,3px);box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
+.cm{border-top:2px dashed var(--edge);padding-top:12px;font-size:14px}
+.cm ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;max-height:280px;overflow:auto}
+.cm li{background:var(--soft);border-radius:16px 16px 16px 4px;padding:8px 12px;overflow-wrap:anywhere}
+.cm li b{font-weight:800}
+.cm small{color:var(--mut)}
+form{display:grid;gap:8px}
+form input,form textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;width:100%}
+form textarea{min-height:72px;resize:vertical}
+.general{max-width:820px;margin:0 auto;background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--mango);padding:18px 20px}
+.general h2{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:0;font-size:30px;margin-bottom:8px;color:var(--pink)}
+.general .cm{border-top:0;padding-top:0}
+.general .cm ol{max-height:none}
+.general .lead{margin:0 0 14px;color:var(--mut);font-size:15px}
+.foot{position:relative;background:var(--jungle);color:#e4f3ea;font-size:15px;margin-top:40px;padding-top:56px}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:28px;background:radial-gradient(circle at 50% 0,var(--bg) 18px,transparent 19px) 0 0/40px 28px repeat-x}
+.foot p{max-width:70em}
+.foot b{color:var(--mango)}
+@media(prefers-reduced-motion:reduce){.board-i{transition:none}.vote:active{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <svg class="scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c93"/><stop offset=".55" stop-color="#ff9a52"/><stop offset="1" stop-color="#ffd36b"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18c7d3"/><stop offset="1" stop-color="#05808f"/></linearGradient>
+      <clipPath id="sunclip"><circle cx="640" cy="430" r="160"/></clipPath>
+      <g id="frond"><path d="M0 0 C60 -10 120 10 170 50 C120 30 60 24 0 0Z"/></g>
+      <g id="palm"><path d="M0 0 C-8 -120 4 -230 30 -330 L44 -326 C22 -230 14 -120 22 0Z" fill="#12302a"/><g transform="translate(36 -330)" fill="#12302a"><use href="#frond" transform="rotate(-20)"/><use href="#frond" transform="rotate(20)"/><use href="#frond" transform="scale(-1 1) rotate(-15)"/><use href="#frond" transform="scale(-1 1) rotate(25)"/><use href="#frond" transform="rotate(-60) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-60) scale(.8)"/></g></g>
+    </defs>
+    <rect width="1440" height="620" fill="url(#sky)"/>
+    <g clip-path="url(#sunclip)"><rect x="470" y="260" width="340" height="170" fill="#fff1a8"/><g fill="#ff9a52"><rect x="470" y="356" width="340" height="9"/><rect x="470" y="380" width="340" height="13"/><rect x="470" y="405" width="340" height="17"/></g></g>
+    <path d="M0 430 H1440 V620 H0Z" fill="url(#sea)"/>
+    <g fill="none" stroke="#bff6f3" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M120 470 q30 -14 60 0 t60 0"/><path d="M560 500 q30 -14 60 0 t60 0"/><path d="M980 470 q30 -14 60 0 t60 0"/><path d="M1240 520 q30 -14 60 0 t60 0"/><path d="M330 540 q30 -14 60 0 t60 0"/></g>
+    <path d="M0 560 C260 530 520 580 760 556 C1000 532 1220 566 1440 548 V620 H0Z" fill="#ffe4a8"/>
+    <use href="#palm" transform="translate(1290 600) scale(1.05)"/>
+    <use href="#palm" transform="translate(1370 610) scale(.8) rotate(8)"/>
+    <g fill="#0f5c46"><path d="M-20 620 C10 520 90 470 170 480 C140 520 120 560 130 620Z"/><path d="M60 620 C90 560 150 530 220 540 C190 570 180 600 190 620Z" fill="#1f9a52"/></g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>Aaron's 40th <span>pick our beach</span></h1>
+      <div class="chips"><span class="chip">Aug 7 to 14, 2027</span><span class="chip alt">Vote as often as you like</span></div>
+      <p>Browse every option, vote and leave comments. Set your party in the green bar to see what each place would cost you.</p>
+      <div class="demo" id="demo" hidden>Preview mode: votes and comments are saved only in this browser until the shared database is connected.</div>
+    </div>
+    <section class="board" aria-labelledby="bh">
+      <h2 id="bh">Surf rack standings</h2>
+      <p class="sub">Longest board is winning.</p>
+      <div id="board"></div>
+    </section>
+  </div>
+</header>
+
+<div class="party band">
+  <div class="wrap">
+    <div class="bar-top">
+      <p class="mini" aria-hidden="true">Aaron's 40th<span>pick our beach</span></p>
+      <div class="views" role="group" aria-label="Page">
+        <button class="view" data-view="options" aria-pressed="true">Beach options</button>
+        <button class="view" data-view="talk" aria-pressed="false">Beach talk <b id="talkn">0</b></button>
+      </div>
+    </div>
+    <div class="bar-ctl" id="barctl">
+      <div class="bar-row">
+        <span class="lbl">Your crew</span>
+        <label class="ctl" for="ad">Adults
+          <select id="ad"><option>1</option><option selected>2</option></select></label>
+        <label class="ctl" for="kids">Kids' ages
+          <input id="kids" inputmode="numeric" placeholder="e.g. 4, 9"></label>
+        <label class="ctl" for="grp">Sharing a house
+          <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
+      </div>
+      <div class="bar-row">
+        <div class="fgroup"><span class="flbl">Show</span><div class="pills" role="group" aria-label="Show" id="ftype"></div></div>
+        <div class="fgroup"><span class="flbl">Place</span><div class="pills" role="group" aria-label="Place" id="fplace"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <div id="v-options">
+      <div class="dests" id="dests"></div>
+      <div class="grid" id="cards"></div>
+    </div>
+    <section class="general" id="v-talk" hidden>
+      <h2>Beach talk</h2>
+      <p class="lead">The group chat for the whole trip: dates, flights, who's in, and which beach should win. Comments about one place go on its postcard.</p>
+      <div class="cm" id="cm-general"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p><b>Where prices come from.</b> Resort prices are Expedia week totals with taxes and fees for Aug 7 to 14, 2027, checked Dec 2, 2026. "Per adult" is the 2-adult room total split in two. "Solo" is the 1-adult total. "Per kid" is what one child adds to a 2-adult room (Expedia searches with a 4-year-old and a 9-year-old). Houses are the week total for 8 adults and 3 kids, split across the adults sharing; kids aren't charged. Flights are not included. Rates change, so treat these as estimates and check the listing before booking.</p>
+    <p><b>Photos.</b> Resort cards show the resort's main photo from Tripadvisor, linked to its Tripadvisor page. Divi Village, Majestic Elegance and the houses show their listing's main photo. If a photo can't load, the card shows a drawn beach instead. Tap "See photos" for every picture on the listing.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* Paste the Firebase web config here to turn on shared voting, e.g. {apiKey:"...",authDomain:"...",projectId:"..."} */
+const FIREBASE_CONFIG = null; /* layout test copy */
+
+const D = {
+  cr:{name:"Guanacaste, Costa Rica",short:"Costa Rica",c:"var(--cr)",photo:"Brasilito_Bay_in_Guanacaste_(cropped).jpg",
+    info:["Fly into Liberia (LIR). Nonstops from LAX year-round, SFO seasonal, plus DFW, IAH, Houston Hobby, JFK, ATL, CLT, MIA and FLL.","August is the driest part of the country: sunny mornings, short afternoon showers, 80 to 90°F.","Open Pacific beaches can have rip currents, so calm bays are best for kids."],
+    pros:["Nonstop from LAX all year","The most options here, resorts and houses","Wildlife, zip lines, volcanoes and hot springs nearby"],
+    cons:["August is green season, so expect afternoon showers","Rip currents on open Pacific beaches","Slow roads, so some places are a long drive from the airport"]},
+  ar:{name:"Aruba",short:"Aruba",c:"var(--ar)",photo:"Eagle_Beach_Aruba.jpg",
+    info:["Fly into AUA. No West Coast nonstops (SFO about $627 round trip via Miami, about 12h45). Nonstops from IAH, DFW (seasonal) and many East Coast airports.","About 88°F and dry in August, and outside the hurricane belt."],
+    pros:["Outside the hurricane belt, so August is a safe bet","Calm, shallow water on Palm and Eagle Beach","Uses US dollars alongside florins, and English is widely spoken"],
+    cons:["No West Coast nonstops","Flat, dry island with less nature than Costa Rica","Hot, about 88°F"]},
+  pm:{name:"Punta Mita, Mexico",short:"Punta Mita",c:"var(--pm)",photo:"La_Caleta_in_Punta_Mita.jpg",
+    info:["Fly into Puerto Vallarta (PVR). Nonstops from LAX, SFO, SEA, SAN, DFW, IAH and Houston Hobby; Atlanta is the only East Coast nonstop.","The airport is in Jalisco, which the US State Department rates Level 3 (reported Nov 4, 2026). Check the current advisory before booking."],
+    pros:["Nonstops to Puerto Vallarta from most West Coast airports","Calm bay beaches plus surf breaks","Sayulita and Puerto Vallarta close by for day trips"],
+    cons:["The airport is in a Level 3 advisory state","Hot, humid and rainy in August, during Pacific hurricane season"]},
+  cn:{name:"Cancun & Riviera Maya, Mexico",short:"Cancun",c:"var(--cn)",photo:"Beautiful_beach_Cancun_-_Strand_(19937387009).jpg",
+    info:["Fly into Cancun (CUN). SFO is about $590 round trip with one stop (via Dallas, about 8h30); many nonstops from the East Coast and Texas.","August is Atlantic hurricane season.","Seaweed (sargassum): 2026 was a record year. It peaked in June and July and was easing by August (Mexico News Daily, Aug 14, 2026). There's no 2027 forecast yet."],
+    pros:["The most flight options of any place here","The most resort choices in one area","Cenotes, Mayan ruins and Isla Mujeres nearby"],
+    cons:["August is hurricane season","Seaweed risk after a record 2026","No West Coast nonstops in this search"]},
+  tc:{name:"Turks & Caicos",short:"Turks & Caicos",c:"var(--tc)",photo:"Sunset_in_Grace_Bay,_Turks_and_Caicos_Islands.jpg",
+    info:["Fly into Providenciales (PLS). No West Coast nonstops; seasonal from DFW and IAH, and many from the East Coast.","In the hurricane belt, and August is hurricane season."],
+    pros:["Grace Bay's calm, clear turquoise water","Snorkeling on reefs close to shore","Uses US dollars, and English is spoken"],
+    cons:["August is peak hurricane season","No West Coast nonstops","Generally the priciest place here for food and activities"]}
+};
+
+const R = (id,dest,name,hid,solo,dbl,k4,k9,rate,pros,cons)=>({id,type:"resort",dest,name,hid,solo,dbl,k4,k9,rate,pros,cons});
+const H = (id,dest,name,hid,total,rate,pros,cons)=>({id,type:"house",dest,name,hid,total,rate,pros,cons});
+const O = [
+  R("westin","cr","Westin Reserva Conchal All-Inclusive",4151182,3199,3815,0,553,"",["A 4-year-old stayed free in this search","On Playa Conchal"],["A 9-year-old adds $553","Pricier than the two Riu resorts"]),
+  R("riu-palace-cr","cr","Riu Palace Costa Rica",5431338,2417,3334,834,834,"",["Mid-price full all-inclusive","Next door to Riu Guanacaste"],["Each kid adds $834"]),
+  R("riu-guanacaste","cr","Riu Guanacaste",2818771,1677,2313,578,578,"",["Cheapest resort on the whole list","Cheapest solo rate too"],["Riu's simpler tier, a step below the Palace next door"]),
+  R("planet-hollywood","cr","Planet Hollywood Costa Rica",21882911,2347,3129,782,782,"",["On the Papagayo peninsula, near the airport","Lively, themed resort"],["Each kid adds $782"]),
+  R("margaritaville","cr","Margaritaville Beach Resort Playa Flamingo",189539,2919,3038,0,0,"",["Kids added nothing in this search","Low price for a couple"],["This rate may not include the all-inclusive plan; an earlier quote with it was $4,864 for 2 adults and a 6-year-old"]),
+  R("jw-costa-elena","cr","JW Marriott Costa Elena All-Inclusive",8712977,4459,5244,1313,1313,"6 reviews",["Newest and most upscale in Costa Rica"],["Only 6 reviews so far","Most expensive here and farthest from the airport"]),
+  R("tamarijn","ar","Tamarijn Aruba All Inclusive",563906,3595,5141,437,437,"9.0 (3,234 reviews)",["Highly rated by lots of guests","Small kid add-on ($437)"],["Pricey for solo travelers"]),
+  R("divi-village","ar","Divi Village All Inclusive Villas",11667988,2774,4269,525,525,"8.8 (1,619 reviews)",["Cheapest all-inclusive in Aruba for couples","Villa-style suites"],["Solo rate is most of a double"]),
+  R("riu-palace-aruba","ar","Riu Palace Aruba",454078,4223,5821,1450,1450,"8.4 (2,005 reviews)",["RIU Land kids' club for ages 4 to 12","Two-bedroom family suites","On Palm Beach"],["Biggest kid add-on on the list ($1,450)"]),
+  R("divi-aruba","ar","Divi Aruba All Inclusive",454052,3407,4862,875,875,"9.0 (2,920 reviews)",["Highly rated by lots of guests"],["Each kid adds $875"]),
+  R("barcelo-aruba","ar","Barceló Aruba",424923,4473,4473,1113,1113,"8.0 (1,529 reviews)",["On Palm Beach","Kids' club"],["Solo travelers pay the full double rate","Reviews mention upkeep and cleanliness problems"]),
+  R("iberostar-mita","pm","Iberostar Selection Playa Mita",6735547,2521,2881,720,720,"8.6 (1,064 reviews)",["Second-cheapest resort in Punta Mita","Lower solo rate than Dreams or Armony"],["Each kid adds $720"]),
+  R("dreams-mita","pm","Dreams Bahia Mita Surf & Spa",63854352,3263,4076,735,735,"8.8 (1,015 reviews)",["Family-focused brand","Surf and spa on site"],["Each kid adds $735"]),
+  R("palladium","pm","Grand Palladium Vallarta",569235,1936,2581,645,645,"8.4 (1,015 reviews)",["Cheapest resort in Punta Mita","Cheapest solo rate in Mexico"],["Lowest rating of the Mexico resorts"]),
+  R("armony","pm","Armony Resort All-Inclusive (MGallery)",35660692,3441,3441,672,672,"8.6 (1,014 reviews)",["Same price for a couple as for one person, so good for pairs"],["Solo travelers pay the full double rate"]),
+  R("majestic-elegance","cn","Majestic Elegance Costa Mujeres All-Inclusive",33884103,2467,2830,714,714,"9.2 (3,692 reviews)",["Highest-rated resort on the list, from the most reviews","Mid-price for a couple, with a low solo rate"],["Each kid adds $714"]),
+  R("alexandra","tc","Alexandra Resort All-Inclusive",981089,5509,5509,509,509,"8.6 (1,009 reviews)",["On Grace Bay","Small kid add-on ($509)"],["Most expensive resort per adult","Solo travelers pay the full double rate","Hurricane season"]),
+  H("aruba-7br","ar","Private 7-bedroom villa with pool, walk to Palm Beach",18763898,6912,"9.6 (11 reviews)",["7 bedrooms and a private pool","Walk to Palm Beach"],["Not on the beach","Meals not included"]),
+  H("aruba-oceanview","ar","Upscale ocean-view villa with pool and outdoor kitchen",72959194,6702,"2 reviews",["Private pool and outdoor kitchen","Cheap per adult"],["Only 2 reviews","Check the bedroom count"]),
+  H("aruba-5br","ar","Ocean-view 5-bedroom villa with private pool and roof deck",60041904,11947,"9.6 (7 reviews)",["Roof deck with ocean views","Private pool"],["Priciest Aruba house","5 bedrooms is tight for 11"]),
+  H("mita-burro","pm","Luxury 5-bedroom Punta Burro home with daily meal prep",93426542,10158,"10 (58 reviews)",["In-house staff cook daily","Perfect score from 58 reviews"],["5 bedrooms is tight for 11"]),
+  H("mita-grecia","pm","Beachfront Villa Casa Mar de Grecia 2",64572517,6953,"9.4 (11 reviews)",["Right on the beach"],["Meals not included"]),
+  H("mita-terrazas","pm","Terrazas two-level penthouse, 5 bedrooms",34332944,4625,"9.8 (47 reviews)",["Cheapest house in Punta Mita","Rated 9.8 by 47 guests"],["A condo penthouse, not a private villa"]),
+  H("cr-catalinas","cr","Las Catalinas Doorway",11046448,7057,"9.0 (132 reviews)",["In Las Catalinas, a walkable beach town","Lots of reviews"],["Meals not included"]),
+  H("cr-coco","cr","Villa Buena Onda, near Playa del Coco (8 bedrooms, sleeps 20)",34709922,10880,"10.0 (10 reviews)",["8 bedrooms, staff and meal plans","34 minutes from the airport"],["5-minute drive to the beach"]),
+  H("cr-monos","cr","Casa Dos Monos, Potrero Bay",131389059,9620,"10.0 (4 reviews)",["Oceanfront, 6 bedrooms"],["Meals not included"]),
+  H("cr-iluminacion","cr","Casa de Iluminación, Flamingo (5 bedrooms, sleeps 16)",70263204,8072,"9.6 (4 reviews)",["Sleeps 16"],["Not on the beach"]),
+  H("cr-oasis","cr","Oceanfront Oasis, 9 bedrooms on Playa Potrero",38018041,19497,"10.0 (151 reviews)",["9 bedrooms, on the beach","Lots of reviews"],["Most expensive option on the list"]),
+  H("cancun-secreto","cn","Private beachfront villa with pool, hot tub and staff, Playa Secreto",40128632,4314,"10.0 (132 reviews)",["Cheapest house on the list","On the beach, with staff","Perfect score from 132 reviews"],["Check the bedroom count and what the staff covers"])
+];
+
+/* Each resort's main photo on Tripadvisor: [photo path, Tripadvisor page] */
+const TA = {"riu-palace-aruba":["14/7b/73/78/panoramic-view.jpg","Hotel_Review-g147249-d151277-Reviews-Hotel_Riu_Palace_Aruba-Palm_Eagle_Beach_Aruba.html"],"westin":["27/cc/d1/11/vista-aerea.jpg","Hotel_Review-g1013693-d2095544-Reviews-The_Westin_Reserva_Conchal_an_All_Inclusive_Golf_Resort_Spa-Brasilito_Province_of_Gua.html"],"riu-palace-cr":["1b/6c/08/08/hotel-riu-palace-costa.jpg","Hotel_Review-g2561261-d3608262-Reviews-Hotel_Riu_Palace_Costa_Rica-Sardinal_Gulf_of_Papagayo_Province_of_Guanacaste.html"],"riu-guanacaste":["2f/d1/36/9f/resort-beach-aerial-view.jpg","Hotel_Review-g2561261-d1154805-Reviews-Hotel_Riu_Guanacaste-Sardinal_Gulf_of_Papagayo_Province_of_Guanacaste.html"],"planet-hollywood":["14/4c/4f/83/main-pool.jpg","Hotel_Review-g15141671-d13978051-Reviews-Planet_Hollywood_Costa_Rica_by_Royalton_An_Autograph_Collection_All_Inclusive_Resor.html"],"margaritaville":["15/02/12/cc/located-on-one-of-costa.jpg","Hotel_Review-g309244-d301226-Reviews-Margaritaville_Beach_Resort_Playa_Flamingo-Playa_Flamingo_Province_of_Guanacaste.html"],"jw-costa-elena":["33/89/2c/bd/caption.jpg","Hotel_Review-g6510596-d34373790-Reviews-JW_Marriott_Costa_Elena_Resort_Spa_All_Inclusive-El_Jobo_Province_of_Guanacaste.html"],"tamarijn":["1c/7e/d1/25/tamarijn-aruba-all-inclusive.jpg","Hotel_Review-g147248-d150690-Reviews-Tamarijn_Aruba_All_Inclusive-Oranjestad_Aruba.html"],"divi-aruba":["1b/d4/a2/2e/divi-aruba-all-inclusive.jpg","Hotel_Review-g147248-d150688-Reviews-Divi_Aruba-Oranjestad_Aruba.html"],"barcelo-aruba":["17/d5/31/2c/barcelo-aruba.jpg","Hotel_Review-g488162-d151981-Reviews-Barcelo_Aruba_All_Inclusive-Noord_Aruba.html"],"iberostar-mita":["2b/12/1b/36/caption.jpg","Hotel_Review-g499443-d4778666-Reviews-Iberostar_Selection_Playa_Mita-Punta_de_Mita_Pacific_Coast.html"],"dreams-mita":["23/f2/ce/89/dreams-bahia-mita-surf.jpg","Hotel_Review-g499443-d23546474-Reviews-Dreams_Bahia_Mita_Surf_Spa_Resort-Punta_de_Mita_Pacific_Coast.html"],"palladium":["16/a9/23/82/grand-palladium-vallarta.jpg","Hotel_Review-g499443-d218958-Reviews-Grand_Palladium_Vallarta_Resort_Spa-Punta_de_Mita_Pacific_Coast.html"],"armony":["2a/0e/f7/09/fall-in-love-with-armony.jpg","Hotel_Review-g27998961-d17464564-Reviews-Armony_Marival_Resort_Spa_Punta_de_Mita_MGallery_Collection-Punta_del_Burro_Bahia_d.html"],"alexandra":["2d/24/27/69/exterior-of-alexandra.jpg","Hotel_Review-g10006284-d251093-Reviews-Alexandra_Resort_All_inclusive-Grace_Bay_Providenciales_Turks_and_Caicos.html"]};
+/* Photos saved with the site */
+const MINE = {"divi-village":"img/divi-village.jpg","majestic-elegance":"https://images.trvl-media.com/lodging/34000000/33890000/33884200/33884103/59a74b43.jpg","cancun-secreto":"https://images.trvl-media.com/lodging/41000000/40130000/40128700/40128632/0e302315.jpg","aruba-7br":"https://images.trvl-media.com/lodging/19000000/18770000/18763900/18763898/51887581.jpg","aruba-oceanview":"https://images.trvl-media.com/lodging/73000000/72960000/72959200/72959194/03030a19.jpg","aruba-5br":"https://images.trvl-media.com/lodging/61000000/60050000/60042000/60041904/c17cdc35.jpg","mita-burro":"https://images.trvl-media.com/lodging/94000000/93430000/93426600/93426542/9396fed4.jpg","mita-grecia":"https://images.trvl-media.com/lodging/65000000/64580000/64572600/64572517/ebf828d7.jpg","mita-terrazas":"https://images.trvl-media.com/lodging/35000000/34340000/34333000/34332944/54ab931c.jpg","cr-catalinas":"https://images.trvl-media.com/lodging/12000000/11050000/11046500/11046448/2838a367.jpg","cr-coco":"https://images.trvl-media.com/lodging/35000000/34710000/34710000/34709922/58d1f292.jpg","cr-monos":"https://images.trvl-media.com/lodging/132000000/131390000/131389100/131389059/3db1830f.jpg","cr-iluminacion":"https://images.trvl-media.com/lodging/71000000/70270000/70263300/70263204/67e7eb51.jpg","cr-oasis":"https://images.trvl-media.com/lodging/39000000/38020000/38018100/38018041/4eea9dd4.jpg"};
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd = n=>"$"+Math.round(n).toLocaleString("en-US");
+const link = o=>o.hid?`https://www.expedia.com/.h${o.hid}.Hotel-Information?chkin=2027-08-07&chkout=2027-08-14&rm1=${o.type=="house"?"a8:c4:c6:c9":"a2"}`:"";
+const ls = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let votes = {}, comments = [], api = null;
+const state = {type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
+
+/* store: demo (this browser only) or Firebase */
+const demo = {
+  load(){votes=ls.get("t40v",{});comments=ls.get("t40c",[]);render()},
+  vote(id){votes[id]=(votes[id]||0)+1;ls.set("t40v",votes);render()},
+  comment(id,name,text){comments.push({optionId:id,name,text,ts:Date.now()});ls.set("t40c",comments);render()}
+};
+async function fire(){
+  const v="10.12.2", base=`https://www.gstatic.com/firebasejs/${v}/`;
+  const {initializeApp}=await import(base+"firebase-app.js");
+  const fs=await import(base+"firebase-firestore.js");
+  const db=fs.getFirestore(initializeApp(FIREBASE_CONFIG));
+  fs.onSnapshot(fs.collection(db,"votes"),s=>{votes={};s.forEach(d=>votes[d.id]=d.data().count||0);render()});
+  fs.onSnapshot(fs.query(fs.collection(db,"comments"),fs.orderBy("ts")),s=>{comments=s.docs.map(d=>{const x=d.data();return{...x,ts:x.ts?.toMillis?.()??Date.now()}});render()});
+  return {
+    vote:id=>fs.setDoc(fs.doc(db,"votes",id),{count:fs.increment(1)},{merge:true}),
+    comment:(id,name,text)=>fs.addDoc(fs.collection(db,"comments"),{optionId:id,name,text,ts:fs.serverTimestamp()})
+  };
+}
+
+function party(){
+  const a=+$("#ad").value, kids=$("#kids").value.split(/[^0-9]+/).filter(Boolean).map(Number).filter(n=>n<18), g=+$("#grp").value;
+  return {a,kids,g};
+}
+function cost(o,p){
+  if(o.type=="house") return o.total/p.g*p.a;
+  const adults=p.a==1?o.solo:o.dbl;
+  return adults+p.kids.reduce((t,k)=>t+(k<=6?o.k4:o.k9),0);
+}
+
+
+function photo(o){
+  const d=D[o.dest], f=d.photo, own=TA[o.id], mine=MINE[o.id];
+  const src=mine?mine:own?`https://dynamic-media-cdn.tripadvisor.com/media/photo-o/${own[0]}?w=900&h=600&s=1`:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=900";
+  const page=mine?link(o):own?"https://www.tripadvisor.com/"+own[1]:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f);
+  const url=link(o);
+  return `<div class="ph">
+    <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="190" fill="${d.c}"/><circle cx="300" cy="96" r="44" fill="#fff1a8"/><rect x="250" y="96" width="100" height="6" fill="${d.c}"/><rect x="250" y="110" width="100" height="8" fill="${d.c}"/><path d="M0 118 H400 V190 H0Z" fill="#18c7d3"/><path d="M0 160 C120 146 260 172 400 154 V190 H0Z" fill="#ffe4a8"/><path d="M60 170 C56 130 62 100 76 70 L82 72 C70 100 66 130 68 170Z" fill="#12302a"/><g fill="#12302a" transform="translate(79 71)"><path d="M0 0 C24 -4 48 4 66 20 C46 12 22 10 0 0Z"/><path d="M0 0 C-24 -4 -48 4 -66 20 C-46 12 -22 10 0 0Z"/><path d="M0 0 C18 -18 40 -24 58 -20 C38 -14 18 -8 0 0Z"/><path d="M0 0 C-18 -18 -40 -24 -58 -20 C-38 -14 -18 -8 0 0Z"/></g></svg>
+    <img src="${src}" alt="${own||mine?esc(o.name):"Beach in "+esc(d.short)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">
+ ${url?`<a class="phl" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>`:""}
+    <a class="credit" href="${page}" target="_blank" rel="noopener">Photo: ${mine?"listing":own?"Tripadvisor":"Wikimedia Commons"}</a></div>`;
+}
+
+function commentBox(id){
+  const list=comments.filter(c=>c.optionId==id);
+  return `<ol>${list.map(c=>`<li><b>${esc(c.name)}</b> <small>${new Date(c.ts).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</small><br>${esc(c.text)}</li>`).join("")||"<li>No comments yet. Start the conversation.</li>"}</ol>
+  <form data-id="${id}"><input name="n" maxlength="40" placeholder="Your name" required value="${esc(ls.get("t40n",""))}"><textarea name="t" maxlength="1000" placeholder="What do you think?" required></textarea><button class="btn" type="submit">Post comment</button></form>`;
+}
+
+function card(o,p){
+  const d=D[o.dest], n=comments.filter(c=>c.optionId==o.id).length, url=link(o), you=cost(o,p);
+  const prices=o.type=="house"
+    ? `<div><strong>${usd(o.total)}</strong>whole house, week</div><div><strong>${usd(o.total/p.g)}</strong>per adult (${p.g} sharing)</div><div><strong>$0</strong>per kid</div>`
+    : `<div><strong>${usd(o.dbl/2)}</strong>per adult, sharing</div><div><strong>${usd(o.solo)}</strong>solo</div><div><strong>${o.k4==o.k9?usd(o.k4):usd(o.k4)+" / "+usd(o.k9)}</strong>per kid${o.k4==o.k9?"":" (age 4 / 9)"}</div>`;
+  const who=`${p.a} adult${p.a>1?"s":""}${p.kids.length?` + ${p.kids.length} kid${p.kids.length>1?"s":""}`:""}`;
+  return `<article class="card" style="--c:${d.c}"><span class="stamp">${o.type=="house"?"House":"Resort"}<i>${esc(d.short)}</i></span>${photo(o)}<div class="body">
+    <h3>${url?`<a href="${url}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</h3>
+    <div class="meta">${esc(d.name)}${o.rate?` · ${/^\d+\.\d/.test(o.rate)?"Rated ":""}${esc(o.rate)}`:""}</div>
+    <div class="prices">${prices}</div>
+    <div class="you"><span>Your crew (${who})</span><strong>${usd(you)}</strong></div>
+    <div class="pc"><div class="pro"><h4>Pros</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+    <div class="acts">
+      <button class="btn vote" data-vote="${o.id}" aria-label="Vote for ${esc(o.name)}">Vote <b>${votes[o.id]||0}</b></button>
+      <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}">Comments ${n}</button>
+      ${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">See photos</a>`:`<span class="meta">Found on Expedia; search the name there</span>`}
+    </div>
+    ${state.open.has(o.id)?`<div class="cm">${commentBox(o.id)}</div>`:""}
+  </div></article>`;
+}
+
+function render(){
+  const p=party();
+  const ranked=O.map(o=>({o,v:votes[o.id]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
+  const max=ranked[0]?.v||1;
+  $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${esc(x.o.name)}</b><span>${x.v} vote${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
+    :`<p class="empty">No boards on the rack yet. Tap Vote on any postcard below; you can vote as many times as you like.</p>`;
+  $("#ftype").innerHTML=[["all","Everything"],["resort","All-inclusive resorts"],["house","Whole-group houses"]].map(([k,l])=>`<button class="pill" data-type="${k}" aria-pressed="${state.type==k}">${l}</button>`).join("");
+  $("#fplace").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="pill" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
+  const talk=state.view=="talk";
+  $("#v-options").hidden=talk;$("#v-talk").hidden=!talk;
+  $("#barctl").hidden=talk;
+  document.querySelectorAll(".view").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view==state.view));
+  $("#talkn").textContent=comments.filter(c=>c.optionId=="general").length;
+  $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul class="facts">${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="pc"><div class="pro"><h4>Pros</h4><ul>${d.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${d.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`).join("");
+  const list=O.filter(o=>(state.type=="all"||o.type==state.type)&&(state.dest=="all"||o.dest==state.dest));
+  const keep=document.activeElement?.closest?.("form")?.dataset.id;
+  $("#cards").innerHTML=list.map(o=>card(o,p)).join("");
+  $("#cm-general").innerHTML=commentBox("general");
+  if(keep){const f=document.querySelector(`form[data-id="${keep}"] textarea`);f&&f.focus()}
+}
+
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.view){setView(t.dataset.view)}
+  else if(t.dataset.type){state.type=t.dataset.type;render()}
+  else if(t.dataset.dest){state.dest=t.dataset.dest;render()}
+  else if(t.dataset.vote){(api||demo).vote(t.dataset.vote)}
+  else if(t.dataset.cm){const id=t.dataset.cm;state.open.has(id)?state.open.delete(id):state.open.add(id);render()}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target, name=f.n.value.trim().slice(0,40), text=f.t.value.trim().slice(0,1000);
+  if(!name||!text)return;ls.set("t40n",name);(api||demo).comment(f.dataset.id,name,text);f.t.value="";
+});
+function setView(v){
+  if(state.view==v)return;state.view=v;
+  history.replaceState(null,"",v=="talk"?"#talk":location.pathname+location.search);
+  render();toMain(false);
+}
+function toMain(always){
+  const m=document.querySelector("main"),bar=document.querySelector(".party");
+  if(always||m.getBoundingClientRect().top<bar.offsetHeight)scrollTo({top:m.offsetTop-bar.offsetHeight,behavior:"auto"});
+}
+if(state.view=="talk")setTimeout(()=>toMain(true),400);
+addEventListener("hashchange",()=>{const v=location.hash=="#talk"?"talk":"options";if(v!=state.view){state.view=v;render()}});
+{const bar=document.querySelector(".party");new IntersectionObserver(([e])=>bar.classList.toggle("stuck",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector(".hero h1"))}
+["#ad","#kids","#grp"].forEach(s=>$(s).addEventListener("input",()=>{ls.set("t40p",{a:$("#ad").value,k:$("#kids").value,g:$("#grp").value});render()}));
+const saved=ls.get("t40p",null);if(saved){$("#ad").value=saved.a;$("#kids").value=saved.k;$("#grp").value=saved.g}
+
+if(FIREBASE_CONFIG){fire().then(a=>{api=a}).catch(()=>{$("#demo").hidden=false;$("#demo").textContent="Couldn't reach the shared database, so votes are saved only in this browser for now.";demo.load()})}
+else{$("#demo").hidden=false;demo.load()}
+}
+</script>
+</body>
+</html>
