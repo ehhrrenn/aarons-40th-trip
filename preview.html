@@ -40,6 +40,7 @@ a{color:inherit}
 .board .sub{font-size:14px;color:#3f5f57;margin:0 0 14px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:12px}
 .row b{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#12302a}
+.row b a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .row span{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:#12302a}
 .rack{grid-column:1/-1;height:20px}
 .board-i{display:block;height:100%;min-width:44px;border:2px solid #12302a;border-radius:6px 999px 999px 6px;position:relative;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
@@ -205,7 +206,7 @@ form textarea{min-height:72px;resize:vertical}
       <div class="demo" id="demo" hidden>Preview of the list view. Hearts and comments here stay in this browser and don't count.</div>
     </div>
     <section class="board" aria-labelledby="bh">
-      <h2 id="bh">Surf rack standings</h2>
+      <h2 id="bh">Top Favorites</h2>
       <p class="sub">Longest board is winning.</p>
       <div id="board"></div>
     </section>
@@ -258,7 +259,7 @@ form textarea{min-height:72px;resize:vertical}
 <footer class="band foot">
   <div class="wrap">
     <p><b>Where prices come from.</b> Resort prices are Expedia week totals with taxes and fees for Aug 7 to 14, 2027, checked Dec 2, 2026 (Cancun on Dec 3). "Per adult" is the 2-adult room total split in two. "Solo" is the 1-adult total. "Per kid" is what one child adds to a 2-adult room (Expedia searches with a 4-year-old and a 9-year-old). Houses are the week total for 8 adults and 3 kids, split across the adults sharing; kids aren't charged. Flights are not included. Rates change, so treat these as estimates and check the listing before booking.</p>
-    <p><b>Photos.</b> Resort cards show the resort's main photo from Tripadvisor, linked to its Tripadvisor page. Divi Village, Majestic Elegance and the houses show their listing's main photo. If a photo can't load, the card shows a drawn beach instead. Tap "See photos" for every picture on the listing.</p>
+    <p><b>Photos.</b> Resort cards show the resort's main photo from Tripadvisor, linked to its Tripadvisor page. Divi Village, Majestic Elegance and the houses show their listing's main photo. If a photo can't load, the card shows a drawn beach instead. Tap the photos icon for every picture on the listing.</p>
   </div>
 </footer>
 
@@ -405,8 +406,8 @@ function card(o,p){
     <div class="pc"><div class="pro"><h4>Pros</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <div class="acts">
       ${heart(o)}
-      <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}">Comments ${n}</button>
-      ${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">See photos</a>`:`<span class="meta">Found on Expedia; search the name there</span>`}
+      <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}" aria-label="Comments on ${esc(o.name)}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.2 2.6V11h-.3A1.5 1.5 0 0 1 2 9.5z" fill="currentColor"/></svg>${n}</button>
+      ${url?`<a class="btn" href="${url}" target="_blank" rel="noopener" aria-label="Photos of ${esc(o.name)}" title="Photos"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10.6" cy="6" r="1.4" fill="currentColor"/><path d="M2.5 12.5 6.2 8l2.6 3 1.7-1.8 3 3.3z" fill="currentColor"/></svg></a>`:`<span class="meta">Found on Expedia; search the name there</span>`}
     </div>
     ${state.open.has(o.id)?`<div class="cm">${commentBox(o.id)}</div>`:""}
   </div></article>`;
@@ -426,6 +427,7 @@ function row(o,p){
     <div class="acts">
       ${heart(o)}
       <button class="btn" data-cm="${o.id}" aria-expanded="${state.open.has(o.id)}" aria-label="Comments on ${esc(o.name)}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.2 2.6V11h-.3A1.5 1.5 0 0 1 2 9.5z" fill="currentColor"/></svg>${n}</button>
+      ${url?`<a class="btn" href="${url}" target="_blank" rel="noopener" aria-label="Photos of ${esc(o.name)}" title="Photos"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10.6" cy="6" r="1.4" fill="currentColor"/><path d="M2.5 12.5 6.2 8l2.6 3 1.7-1.8 3 3.3z" fill="currentColor"/></svg></a>`:""}
     </div>
     ${state.open.has(o.id)?`<div class="cm">${commentBox(o.id)}</div>`:""}
   </article>`;
@@ -435,7 +437,7 @@ function render(){
   const p=party();
   const ranked=O.map(o=>({o,v:votes[o.id]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
   const max=ranked[0]?.v||1;
-  $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${esc(x.o.name)}</b><span>${x.v} heart${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
+  $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${link(x.o)?`<a href="${link(x.o)}" target="_blank" rel="noopener">${esc(x.o.name)}</a>`:esc(x.o.name)}</b><span>${x.v} heart${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
     :`<p class="empty">No boards on the rack yet. Tap the heart on any postcard below to favorite it, and tap again to take it back.</p>`;
   $("#ftype").innerHTML=[["all","Everything"],["resort","All-inclusive resorts"],["house","Whole-group houses"]].map(([k,l])=>`<button class="pill" data-type="${k}" aria-pressed="${state.type==k}">${l}</button>`).join("");
   $("#fplace").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="pill" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
