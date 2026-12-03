@@ -58,14 +58,15 @@ a{color:inherit}
 .view b{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--mango);color:#12302a;font-size:13px;text-align:center}
 .bar-ctl{display:flex;flex-direction:column;gap:8px}
 .bar-row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
-.bar-row .sep{width:2px;align-self:stretch;background:rgba(255,246,230,.35);border-radius:2px}
+.fgroup{display:flex;align-items:flex-start;gap:6px 8px;min-width:0;max-width:100%}.fgroup .flbl{line-height:34px;flex:none}
+.bar-row:last-child{column-gap:24px}
 .flbl{font-size:14px;font-weight:600}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .pill{font:700 14px Figtree,sans-serif;border:2px solid #12302a;background:#fff6e6;color:#12302a;border-radius:999px;padding:4px 13px;min-height:34px;cursor:pointer;white-space:nowrap}
 .pill:hover{background:var(--soft)}
 .pill[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:2px 2px 0 #12302a}
 .pill:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
-@media(max-width:700px){.mini{font-size:18px}.party.stuck .mini{margin-right:12px}.mini span{display:none}.view{font-size:14px;padding:6px 8px 8px}.view b{font-size:12px;margin-left:4px}.bar-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}.bar-row::-webkit-scrollbar{display:none}.bar-row>*{flex:none}.pills{flex-wrap:nowrap}}
+@media(max-width:700px){.mini{font-size:18px}.party.stuck .mini{margin-right:12px}.mini span{display:none}.view{font-size:14px;padding:6px 8px 8px}.view b{font-size:12px;margin-left:4px}.bar-row{gap:6px 12px}.pill{font-size:13px;padding:3px 11px;min-height:32px}.fgroup .flbl{line-height:32px}.ctl{gap:6px}.ctl select,.ctl input{padding:4px 10px}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -190,11 +191,8 @@ form textarea{min-height:72px;resize:vertical}
           <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
       </div>
       <div class="bar-row">
-        <span class="flbl">Show</span>
-        <div class="pills" role="group" aria-label="Show" id="ftype"></div>
-        <span class="sep" aria-hidden="true"></span>
-        <span class="flbl">Place</span>
-        <div class="pills" role="group" aria-label="Place" id="fplace"></div>
+        <div class="fgroup"><span class="flbl">Show</span><div class="pills" role="group" aria-label="Show" id="ftype"></div></div>
+        <div class="fgroup"><span class="flbl">Place</span><div class="pills" role="group" aria-label="Place" id="fplace"></div></div>
       </div>
     </div>
   </div>
