@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64">
+      <stop offset="0" stop-color="#ff3d7f"/>
+      <stop offset="1" stop-color="#ffb627"/>
+    </linearGradient>
+    <clipPath id="sun"><circle cx="40" cy="38" r="15"/></clipPath>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <circle cx="40" cy="38" r="15" fill="#fff1a8"/>
+    <g clip-path="url(#sun)" fill="url(#sky)">
+      <rect x="22" y="32" width="36" height="2"/>
+      <rect x="22" y="37" width="36" height="2.8"/>
+    </g>
+    <rect y="42" width="64" height="22" fill="#00b3c6"/>
+    <path d="M0 54 C18 50 40 58 64 52 V64 H0Z" fill="#ffe4a8"/>
+    <path d="M14 60 C12 46 15 33 22 21 L25 22.5 C19 34 17 46 18 60Z" fill="#0f5c46"/>
+    <g fill="#0f5c46" transform="translate(23.5 21.5)">
+      <path d="M0 0 C9 -2 18 1 24 8 C16 4 8 3 0 0Z"/>
+      <path d="M0 0 C-9 -2 -17 2 -21 9 C-15 4 -7 2 0 0Z"/>
+      <path d="M0 0 C6 -7 14 -10 21 -9 C14 -6 7 -3 0 0Z"/>
+      <path d="M0 0 C-6 -8 -13 -11 -19 -10 C-12 -6 -6 -3 0 0Z"/>
+    </g>
+  </g>
+</svg>
