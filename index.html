@@ -57,6 +57,10 @@ a{color:inherit}
 .view:focus-visible{outline:3px solid var(--mango);outline-offset:-3px;border-radius:6px}
 .view b{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--mango);color:#12302a;font-size:13px;text-align:center}
 .bar-ctl{display:flex;flex-direction:column;gap:8px}
+.ftoggle{display:none;align-items:center;gap:6px;margin:0 0 6px auto;flex:none;font:800 14px Figtree,sans-serif;color:#12302a;background:#fff6e6;border:2px solid #12302a;border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.ftoggle svg{width:16px;height:16px;flex:none;transition:transform .2s ease}.ftoggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.ftoggle b{display:inline-block;min-width:1.5em;padding:0 5px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;text-align:center}
+.ftoggle:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
 .bar-row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .fgroup{display:flex;align-items:flex-start;gap:6px 8px;min-width:0;max-width:100%}.fgroup .flbl{line-height:34px;flex:none}
 .bar-row:last-child{column-gap:24px}
@@ -66,7 +70,10 @@ a{color:inherit}
 .pill:hover{background:var(--soft)}
 .pill[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:2px 2px 0 #12302a}
 .pill:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
-@media(max-width:700px){.mini{font-size:18px}.party.stuck .mini{margin-right:12px}.mini span{display:none}.view{font-size:14px;padding:6px 8px 8px}.view b{font-size:12px;margin-left:4px}.bar-row{gap:6px 12px}.pill{font-size:13px;padding:3px 11px;min-height:32px}.fgroup .flbl{line-height:32px}.ctl{gap:6px}.ctl select,.ctl input{padding:4px 10px}}
+@media(max-width:700px){.mini{font-size:18px}.party.stuck .mini{margin-right:12px}.mini span{display:none}.view{font-size:14px;padding:6px 8px 8px}.view b{font-size:12px;margin-left:4px}.bar-row{gap:6px 12px}.pill{font-size:13px;padding:3px 11px;min-height:32px}.fgroup .flbl{line-height:32px}.ctl{gap:6px}.ctl select,.ctl input{padding:4px 10px}
+  .ftoggle{display:inline-flex}.party:not(.open) .bar-ctl{display:none}.party:not(.open) .bar-top{margin-bottom:0}
+  .party.open .bar-ctl{max-height:calc(75vh - 60px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:2px}}
+@media(max-width:430px){.view .w{display:none}.ftoggle .w{display:none}.ftoggle{padding:4px 9px}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
 .party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -176,9 +183,10 @@ form textarea{min-height:72px;resize:vertical}
     <div class="bar-top">
       <p class="mini" aria-hidden="true">Aaron's 40th<span>pick our beach</span></p>
       <div class="views" role="group" aria-label="Page">
-        <button class="view" data-view="options" aria-pressed="true">Beach options</button>
-        <button class="view" data-view="talk" aria-pressed="false">Beach talk <b id="talkn">0</b></button>
+        <button class="view" data-view="options" aria-pressed="true"><span class="w">Beach </span>Options</button>
+        <button class="view" data-view="talk" aria-pressed="false"><span class="w">Beach </span>Talk <b id="talkn">0</b></button>
       </div>
+      <button class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="barctl"><span>Filters</span><b id="fcount" hidden>0</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="bar-ctl" id="barctl">
       <div class="bar-row">
@@ -380,7 +388,8 @@ function render(){
   $("#fplace").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="pill" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
   const talk=state.view=="talk";
   $("#v-options").hidden=talk;$("#v-talk").hidden=!talk;
-  $("#barctl").hidden=talk;
+  $("#barctl").hidden=talk;$("#ftoggle").hidden=talk;
+  {const n=(state.type!="all")+(state.dest!="all")+(!!$("#kids").value.trim())+($("#ad").value!="2");const c=$("#fcount");c.textContent=n;c.hidden=!n;}
   document.querySelectorAll(".view").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view==state.view));
   $("#talkn").textContent=comments.filter(c=>c.optionId=="general").length;
   $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul class="facts">${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="pc"><div class="pro"><h4>Pros</h4><ul>${d.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${d.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`).join("");
@@ -394,7 +403,8 @@ function render(){
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.view){setView(t.dataset.view)}
+  if(t.id=="ftoggle"){const p=t.closest(".party"),o=!p.classList.contains("open");p.classList.toggle("open",o);t.setAttribute("aria-expanded",o)}
+  else if(t.dataset.view){setView(t.dataset.view)}
   else if(t.dataset.type){state.type=t.dataset.type;render()}
   else if(t.dataset.dest){state.dest=t.dataset.dest;render()}
   else if(t.dataset.vote){(api||demo).vote(t.dataset.vote)}
