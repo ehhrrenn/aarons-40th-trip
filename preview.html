@@ -82,7 +82,7 @@ a{color:inherit}
 @media(max-width:440px){.ftoggle .w{display:none}.ftoggle .fi{display:block}.ftoggle{padding:4px 9px;gap:4px}.view{padding:6px 6px 8px}.party.stuck .mini{margin-right:8px}}
 @media(max-width:380px){.mini{font-size:15px}.view{padding:6px 5px 8px}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle);z-index:6}
-.party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;color:var(--mango)}
+.party .lbl{font-family:Shrikhand,Georgia,serif;font-size:18px;font-weight:400;color:var(--mango)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .ctl select,.ctl input{font:700 16px Figtree,sans-serif;max-width:14em;color:#12302a;background:#fff6e6;border:2px solid #12302a;border-radius:999px;padding:6px 12px}
 .ctl input{width:8em}
@@ -228,7 +228,7 @@ form textarea{min-height:72px;resize:vertical}
     </div>
     <div class="bar-ctl" id="barctl">
       <div class="bar-row">
-        <span class="lbl">Your crew</span>
+        <span class="lbl">Travelers</span>
         <label class="ctl" for="ad">Adults
           <select id="ad"><option>1</option><option selected>2</option></select></label>
         <label class="ctl" for="kids">Kids' ages
@@ -237,8 +237,8 @@ form textarea{min-height:72px;resize:vertical}
           <select id="grp"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>12</option></select></label>
       </div>
       <div class="bar-row">
-        <div class="fgroup"><span class="flbl">Show</span><div class="pills" role="group" aria-label="Show" id="ftype"></div></div>
-        <div class="fgroup"><span class="flbl">Place</span><div class="pills" role="group" aria-label="Place" id="fplace"></div></div>
+        <div class="fgroup"><span class="flbl lbl">Type</span><div class="pills" role="group" aria-label="Type" id="ftype"></div></div>
+        <div class="fgroup"><span class="flbl lbl">Location</span><div class="pills" role="group" aria-label="Location" id="fplace"></div></div>
       </div>
     </div>
   </div>
