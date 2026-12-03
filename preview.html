@@ -40,7 +40,10 @@ a{color:inherit}
 .board .sub{font-size:14px;color:#3f5f57;margin:0 0 14px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:12px}
 .row b{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#12302a}
-.row b a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.row b{padding-bottom:5px}
+.row b a{color:inherit;text-decoration:none}
+.row b a:hover,.row b a:focus-visible{text-decoration:underline;text-decoration-color:var(--cr);text-decoration-thickness:3px;text-underline-offset:3px}
+@media(min-width:860px){.hero .wrap:has(.board[hidden]){grid-template-columns:minmax(0,1fr)}}
 .row span{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:#12302a}
 .rack{grid-column:1/-1;height:20px}
 .board-i{display:block;height:100%;min-width:44px;border:2px solid #12302a;border-radius:6px 999px 999px 6px;position:relative;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
@@ -122,7 +125,8 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
 .btn{font:800 15px Figtree,sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn:hover{background:var(--soft)}
-.vote{background:var(--card);color:var(--pink);box-shadow:3px 3px 0 var(--edge)}
+.acts .btn{box-shadow:3px 3px 0 var(--edge)}
+.vote{background:var(--card);color:var(--pink)}
 .vote:hover{background:var(--soft)}
 .vote b{background:var(--pink);color:#fff;border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
 .vote .hrt{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;flex:none}
@@ -130,7 +134,7 @@ main.band{padding-top:clamp(28px,4vw,48px)}
 .vote[aria-pressed="true"]:hover{background:#ff2a70}
 .vote[aria-pressed="true"] .hrt{fill:currentColor}
 .vote[aria-pressed="true"] b{background:#fff;color:#12302a}
-.vote:active{transform:translate(3px,3px);box-shadow:none}
+.acts .btn:active{transform:translate(3px,3px);box-shadow:none}
 .btn:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
 .cm{border-top:2px dashed var(--edge);padding-top:12px;font-size:14px}
 .cm ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;max-height:280px;overflow:auto}
@@ -175,7 +179,7 @@ form textarea{min-height:72px;resize:vertical}
 .foot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:28px;background:radial-gradient(circle at 50% 0,var(--bg) 18px,transparent 19px) 0 0/40px 28px repeat-x}
 .foot p{max-width:70em}
 .foot b{color:var(--mango)}
-@media(prefers-reduced-motion:reduce){.board-i{transition:none}.vote:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.board-i{transition:none}.acts .btn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -205,9 +209,8 @@ form textarea{min-height:72px;resize:vertical}
       <p>Browse every option, heart your favorites and leave comments. Set your party in the green bar to see what each place would cost you.</p>
       <div class="demo" id="demo" hidden>Preview of the list view. Hearts and comments here stay in this browser and don't count.</div>
     </div>
-    <section class="board" aria-labelledby="bh">
+    <section class="board" aria-labelledby="bh" hidden>
       <h2 id="bh">Top Favorites</h2>
-      <p class="sub">Longest board is winning.</p>
       <div id="board"></div>
     </section>
   </div>
@@ -438,7 +441,8 @@ function render(){
   const ranked=O.map(o=>({o,v:votes[o.id]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
   const max=ranked[0]?.v||1;
   $("#board").innerHTML=ranked.length?ranked.map(x=>`<div class="row"><b>${link(x.o)?`<a href="${link(x.o)}" target="_blank" rel="noopener">${esc(x.o.name)}</a>`:esc(x.o.name)}</b><span>${x.v} heart${x.v>1?"s":""}</span><div class="rack"><i class="board-i" style="width:${Math.max(12,x.v/max*100)}%;background:${D[x.o.dest].c}"></i></div></div>`).join("")
-    :`<p class="empty">No boards on the rack yet. Tap the heart on any postcard below to favorite it, and tap again to take it back.</p>`;
+    :"";
+  $("#board").closest(".board").hidden=!ranked.length;
   $("#ftype").innerHTML=[["all","Everything"],["resort","All-inclusive resorts"],["house","Whole-group houses"]].map(([k,l])=>`<button class="pill" data-type="${k}" aria-pressed="${state.type==k}">${l}</button>`).join("");
   $("#fplace").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="pill" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
   const talk=state.view=="talk";
