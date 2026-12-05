@@ -160,6 +160,8 @@ form input,form textarea{font:16px Figtree,sans-serif;color:var(--ink);backgroun
 form textarea{min-height:72px;resize:vertical}
 .lhead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 18px}
 .lcount{margin:0;font-size:15px;font-weight:700;color:var(--mut)}
+.ltools{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.sortby select{font-size:15px;padding:5px 12px;background:var(--card);border-color:var(--edge)}
 .lay{display:inline-flex;border:2px solid var(--edge);border-radius:999px;background:var(--card);padding:3px;gap:2px}
 .lay button{display:inline-flex;align-items:center;gap:6px;font:800 14px Figtree,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;padding:5px 14px;min-height:34px;cursor:pointer}
 .lay button svg{width:16px;height:16px;flex:none}
@@ -255,6 +257,7 @@ form textarea{min-height:72px;resize:vertical}
       <div class="bar-row">
         <div class="fgroup"><span class="flbl lbl">Type</span><div class="pills" role="group" aria-label="Type" id="ftype"></div></div>
         <div class="fgroup"><span class="flbl lbl">Location</span><div class="pills" role="group" aria-label="Location" id="fplace"></div></div>
+        <div class="fgroup"><span class="flbl lbl">Activity</span><div class="pills" role="group" aria-label="Activity" id="fact"></div></div>
       </div>
     </div>
   </div>
@@ -264,7 +267,7 @@ form textarea{min-height:72px;resize:vertical}
   <div class="wrap">
     <div id="v-options">
       <div class="dests" id="dests"></div>
-      <div class="lhead"><p class="lcount" id="lcount"></p><div class="lay" role="group" aria-label="Layout"><button data-lay="cards" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/></svg>Cards</button><button data-lay="list" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="2.6" width="8.5" height="1.8" rx=".9" fill="currentColor"/><rect x="1.5" y="6.5" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="7.1" width="8.5" height="1.8" rx=".9" fill="currentColor"/><rect x="1.5" y="11" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="11.6" width="8.5" height="1.8" rx=".9" fill="currentColor"/></svg>List</button></div></div>
+      <div class="lhead"><p class="lcount" id="lcount"></p><div class="ltools"><label class="ctl sortby" for="sort">Sort<select id="sort"></select></label><div class="lay" role="group" aria-label="Layout"><button data-lay="cards" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/></svg>Cards</button><button data-lay="list" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="2.6" width="8.5" height="1.8" rx=".9" fill="currentColor"/><rect x="1.5" y="6.5" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="7.1" width="8.5" height="1.8" rx=".9" fill="currentColor"/><rect x="1.5" y="11" width="3" height="3" rx=".8" fill="currentColor"/><rect x="6" y="11.6" width="8.5" height="1.8" rx=".9" fill="currentColor"/></svg>List</button></div></div></div>
       <div class="grid" id="cards"></div>
     </div>
     <section class="general" id="v-talk" hidden>
@@ -351,25 +354,30 @@ const FIREBASE_CONFIG = {
 
 const D = {
   cr:{name:"Guanacaste, Costa Rica",short:"Costa Rica",c:"var(--cr)",photo:"Brasilito_Bay_in_Guanacaste_(cropped).jpg",
-    info:["Fly into Liberia (LIR). Nonstops from LAX year-round, plus DFW, IAH, Houston Hobby, JFK, ATL, CLT, MIA and FLL. No SFO nonstop showed for these dates.","August is the driest part of the country: sunny mornings, short afternoon showers, 80 to 90°F.","Open Pacific beaches can have rip currents, so calm bays are best for kids."],
-    pros:["Nonstop from LAX all year","The most options here, resorts and houses","Wildlife, zip lines, volcanoes and hot springs nearby"],
+    air:"Liberia (LIR)",
+    info:["August is the driest part of the country: sunny mornings, short afternoon showers, 80 to 90°F.","Open Pacific beaches can have rip currents, so calm bays are best for kids."],
+    pros:["The most options here, resorts and houses","Wildlife, zip lines, volcanoes and hot springs nearby"],
     cons:["August is green season, so expect afternoon showers","Rip currents on open Pacific beaches","Slow roads, so some places are a long drive from the airport"]},
   ar:{name:"Aruba",short:"Aruba",c:"var(--ar)",photo:"Eagle_Beach_Aruba.jpg",
-    info:["Fly into AUA. No West Coast nonstops. Nonstops from IAH, DFW (seasonal) and many East Coast airports.","About 88°F and dry in August, and outside the hurricane belt."],
+    air:"Aruba (AUA)",
+    info:["About 88°F and dry in August, and outside the hurricane belt."],
     pros:["Outside the hurricane belt, so August is a safe bet","Calm, shallow water on Palm and Eagle Beach","Uses US dollars alongside florins, and English is widely spoken"],
-    cons:["No West Coast nonstops","Flat, dry island with less nature than Costa Rica","Hot, about 88°F"]},
+    cons:["Flat, dry island with less nature than Costa Rica","Hot, about 88°F"]},
   pm:{name:"Punta Mita, Mexico",short:"Punta Mita",c:"var(--pm)",photo:"La_Caleta_in_Punta_Mita.jpg",
-    info:["Fly into Puerto Vallarta (PVR). Nonstops from LAX, SFO, SEA, SAN, DFW, IAH and Houston Hobby; Atlanta is the only East Coast nonstop.","The airport is in Jalisco, which the US State Department rates Level 3 (reported Nov 4, 2026). Check the current advisory before booking."],
-    pros:["Nonstops to Puerto Vallarta from most West Coast airports","Calm bay beaches plus surf breaks","Sayulita and Puerto Vallarta close by for day trips"],
+    air:"Puerto Vallarta (PVR)",
+    info:["The airport is in Jalisco, which the US State Department rates Level 3 (reported Nov 4, 2026). Check the current advisory before booking."],
+    pros:["Calm bay beaches plus surf breaks","Sayulita and Puerto Vallarta close by for day trips"],
     cons:["The airport is in a Level 3 advisory state","Hot, humid and rainy in August, during Pacific hurricane season"]},
   cn:{name:"Cancun & Riviera Maya, Mexico",short:"Cancun",c:"var(--cn)",photo:"Beautiful_beach_Cancun_-_Strand_(19937387009).jpg",
-    info:["Fly into Cancun (CUN). Nonstops from SFO, Houston, Chicago, BWI and many other East Coast airports.","August is Atlantic hurricane season.","Seaweed (sargassum): 2026 was a record year. It peaked in June and July and was easing by August (Mexico News Daily, Aug 14, 2026). There's no 2027 forecast yet."],
+    air:"Cancun (CUN)",
+    info:["August is Atlantic hurricane season.","Seaweed (sargassum): 2026 was a record year. It peaked in June and July and was easing by August (Mexico News Daily, Aug 14, 2026). There's no 2027 forecast yet."],
     pros:["The most flight options of any place here","The most resort choices in one area","Cenotes, Mayan ruins and Isla Mujeres nearby"],
     cons:["August is hurricane season","Seaweed risk after a record 2026"]},
   tc:{name:"Turks & Caicos",short:"Turks & Caicos",c:"var(--tc)",photo:"Sunset_in_Grace_Bay,_Turks_and_Caicos_Islands.jpg",
-    info:["Fly into Providenciales (PLS). No West Coast nonstops; seasonal from DFW and IAH, and many from the East Coast.","In the hurricane belt, and August is hurricane season."],
+    air:"Providenciales (PLS)",
+    info:["In the hurricane belt, and August is hurricane season."],
     pros:["Grace Bay's calm, clear turquoise water","Snorkeling on reefs close to shore","Uses US dollars, and English is spoken"],
-    cons:["August is peak hurricane season","No West Coast nonstops","Generally the priciest place here for food and activities"]}
+    cons:["August is peak hurricane season","Generally the priciest place here for food and activities"]}
 };
 
 const DATA = JSON.parse(document.getElementById("trip-data").textContent);
@@ -382,7 +390,18 @@ const ls = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){
 
 let votes = {}, comments = [], api = null, mine = ls.get("t40h",{});
 const FROM = {sfo:"SFO",tx:"San Antonio & Houston",chi:"Chicago",dc:"the DC area"};
-const state = {lay:ls.get("t40l","cards")=="list"?"list":"cards",type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
+const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+/* "Fly into X" line built from the fares table, so it names only the airports on the Flying from list */
+function airLine(k,d){
+  const non=[],stop=[];
+  Object.keys(FROM).forEach(g=>{const f=FL[g]?.[k];if(!f)return;f.s?stop.push({tx:"Houston/San Antonio",dc:"the DC area"}[g]||FROM[g]):non.push(f.ap)});
+  let t=`Fly into ${d.air}.`;
+  if(non.length)t+=` Nonstop from ${andList(non)}.`;
+  if(stop.length)t+=` Fares found from ${andList(stop)} have at least 1 stop.`;
+  return t;
+}
+const SORTS = {def:"Suggested",hearts:"Most hearts",comments:"Most comments",low:"Lowest total",high:"Highest total",rated:"Highest rated",az:"Name, A to Z"};
+const state = {lay:ls.get("t40l","cards")=="list"?"list":"cards",sort:SORTS[ls.get("t40s","def")]?ls.get("t40s","def"):"def",act:"all",type:"all",dest:"all",view:location.hash=="#talk"?"talk":"options",open:new Set()};
 
 /* store: demo (this browser only) or Firebase */
 const demo = {
@@ -495,6 +514,13 @@ function row(o,p){
   </article>`;
 }
 
+const rating=o=>{const m=/^(\d+(?:\.\d+)?)\s*\(/.exec(o.rate||"");return m?+m[1]:-1};
+/* Sort the shown options; unavailable ones always go last. Ties keep the suggested order. */
+function sorted(list,p,nc){
+  const by={hearts:o=>-(votes[o.id]||0),comments:o=>-nc(o.id),low:o=>cost(o,p),high:o=>-cost(o,p),rated:o=>-rating(o)}[state.sort];
+  const idx=new Map(O.map((o,i)=>[o.id,i]));
+  return list.slice().sort((a,b)=>(!!a.gone-!!b.gone)||(state.sort=="az"?a.name.localeCompare(b.name):by?by(a)-by(b):0)||idx.get(a.id)-idx.get(b.id));
+}
 function render(){
   const p=party();
   const ranked=O.map(o=>({o,v:votes[o.id]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
@@ -503,19 +529,22 @@ function render(){
     :"";
   $("#board").closest(".board").hidden=!ranked.length;
   $("#ftype").innerHTML=[["all","Everything"],["resort","All-inclusive resorts"],["house","Whole-group houses"],["allin","All-inclusive group houses"]].map(([k,l])=>`<button class="pill" data-type="${k}" aria-pressed="${state.type==k}">${l}</button>`).join("");
+  $("#fact").innerHTML=[["all","All"],["buzz","Has hearts or comments"]].map(([k,l])=>`<button class="pill" data-act="${k}" aria-pressed="${state.act==k}">${l}</button>`).join("");
+  $("#sort").innerHTML=Object.entries(SORTS).map(([k,l])=>`<option value="${k}"${state.sort==k?" selected":""}>${l}</option>`).join("");
   $("#fplace").innerHTML=[["all","All places"],...Object.entries(D).map(([k,d])=>[k,d.short])].map(([k,l])=>`<button class="pill" data-dest="${k}" aria-pressed="${state.dest==k}">${esc(l)}</button>`).join("");
   const talk=state.view=="talk";
   $("#v-options").hidden=talk;$("#v-talk").hidden=!talk;
   $("#barctl").hidden=talk;$("#ftoggle").hidden=talk;
-  {const n=(state.type!="all")+(state.dest!="all")+(!!$("#kids").value.trim())+($("#ad").value!="2");const c=$("#fcount");c.textContent=n;c.hidden=!n;}
+  {const n=(state.type!="all")+(state.dest!="all")+(state.act!="all")+(!!$("#kids").value.trim())+($("#ad").value!="2");const c=$("#fcount");c.textContent=n;c.hidden=!n;}
   document.querySelectorAll(".view").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view==state.view));
   $("#talkn").textContent=comments.filter(c=>c.optionId=="general").length;
-  $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul class="facts">${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="pc"><div class="pro"><h4>Pros</h4><ul>${d.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${d.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`).join("");
-  const list=O.filter(o=>!o.gone).concat(O.filter(o=>o.gone)).filter(o=>(state.type=="all"||o.type==state.type||(state.type=="allin"&&o.allin))&&(state.dest=="all"||o.dest==state.dest));
+  $("#dests").innerHTML=Object.entries(D).filter(([k])=>state.dest=="all"||state.dest==k).map(([k,d])=>`<div class="dest" style="--c:${d.c}"><h3>${esc(d.name)}</h3><ul class="facts"><li>${esc(airLine(k,d))}</li>${d.info.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="pc"><div class="pro"><h4>Pros</h4><ul>${d.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><h4>Cons</h4><ul>${d.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`).join("");
+  const nc=id=>comments.filter(c=>c.optionId==id).length;
+  const list=sorted(O.filter(o=>(state.type=="all"||o.type==state.type||(state.type=="allin"&&o.allin))&&(state.dest=="all"||o.dest==state.dest)&&(state.act=="all"||votes[o.id]>0||nc(o.id)>0)),p,nc);
   const keep=document.activeElement?.closest?.("form")?.dataset.id;
   const grid=$("#cards");grid.classList.toggle("list",state.lay=="list");
   grid.innerHTML=list.map(o=>state.lay=="list"?row(o,p):card(o,p)).join("");
-  {const g=list.filter(o=>o.gone).length;$("#lcount").textContent=`${list.length-g} option${list.length-g==1?"":"s"}${g?`, plus ${g} no longer available`:""}`;}
+  {const g=list.filter(o=>o.gone).length;$("#lcount").textContent=list.length?`${list.length-g} option${list.length-g==1?"":"s"}${g?`, plus ${g} no longer available`:""}`:state.act=="buzz"?"Nothing here has a heart or a comment yet.":"No options match these filters.";}
   document.querySelectorAll("[data-lay]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lay==state.lay));
   $("#cm-general").innerHTML=commentBox("general");
   if(keep){const f=document.querySelector(`form[data-id="${keep}"] textarea`);f&&f.focus()}
@@ -524,13 +553,14 @@ function render(){
 
 document.addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]");
-  if(j){e.preventDefault();const id=j.dataset.jump;state.type="all";state.dest="all";render();const el=document.getElementById("opt-"+id);if(el){el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}return}
+  if(j){e.preventDefault();const id=j.dataset.jump;state.type="all";state.dest="all";state.act="all";render();const el=document.getElementById("opt-"+id);if(el){el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}return}
   const t=e.target.closest("button");if(!t)return;
   if(t.id=="ftoggle"){const p=t.closest(".party"),o=!p.classList.contains("open");p.classList.toggle("open",o);t.setAttribute("aria-expanded",o)}
   else if(t.dataset.view){setView(t.dataset.view)}
   else if(t.dataset.lay){state.lay=t.dataset.lay;ls.set("t40l",state.lay);render()}
   else if(t.dataset.type){state.type=t.dataset.type;render()}
   else if(t.dataset.dest){state.dest=t.dataset.dest;render()}
+  else if(t.dataset.act){state.act=t.dataset.act;render()}
   else if(t.dataset.vote){const id=t.dataset.vote,had=!!mine[id];if(had)delete mine[id];else mine[id]=1;ls.set("t40h",mine);render();(api||demo).vote(id,had?-1:1).catch(()=>{if(had)mine[id]=1;else delete mine[id];ls.set("t40h",mine);render()})}
   else if(t.dataset.cm){const id=t.dataset.cm;state.open.has(id)?state.open.delete(id):state.open.add(id);render()}
 });
@@ -552,6 +582,7 @@ $("#chk").textContent=new Date(DATA.checked+"T12:00:00").toLocaleDateString("en-
 $("#fchk").textContent=new Date(DATA.faresChecked+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 addEventListener("hashchange",()=>{const v=location.hash=="#talk"?"talk":"options";if(v!=state.view){state.view=v;render()}});
 {const bar=document.querySelector(".party");new IntersectionObserver(([e])=>bar.classList.toggle("stuck",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector(".hero h1"))}
+$("#sort").addEventListener("change",e=>{state.sort=e.target.value;ls.set("t40s",state.sort);render()});
 ["#ad","#kids","#grp","#from"].forEach(s=>$(s).addEventListener("input",()=>{ls.set("t40p",{a:$("#ad").value,k:$("#kids").value,g:$("#grp").value,f:$("#from").value});render()}));
 const saved=ls.get("t40p",null);if(saved){$("#ad").value=saved.a;$("#kids").value=saved.k;$("#grp").value=saved.g;if(FL[saved.f]||saved.f=="none")$("#from").value=saved.f}
 
